@@ -123,7 +123,7 @@
     <span class="sap-logo">SAP</span>
     <span class="header-title">Ternium — FIN_CO_COGM Implementation Status Report</span>
   </div>
-  <span class="report-date">Report Date: November 19, 2026</span>
+  <span class="report-date">Report Date: November 23, 2026</span>
 </header>
 
 <div class="hero">
@@ -134,7 +134,7 @@
     <span class="badge">FIN · CO · COGM · B&amp;A</span>
     <span class="badge">BR · CO · GT · US</span>
     <span class="badge">108 Deltas</span>
-    <span class="badge">268 Parking Lots</span>
+    <span class="badge">269 Parking Lots</span>
     <span class="badge">Go-Live 02 Abr 2027</span>
   </div>
 </div>
@@ -156,9 +156,9 @@
       <div class="kpi-hint">▸ Click to view details</div>
     </div>
     <div class="kpi-card green" data-card="closed-deltas" onclick="openModal('closed-deltas')">
-      <div class="kpi-value">22</div>
+      <div class="kpi-value">19</div>
       <div class="kpi-label">Closed Deltas</div>
-      <div class="kpi-sub">20.4% resolved</div>
+      <div class="kpi-sub">17.6% resolved</div>
       <div class="kpi-hint">▸ Click to view details</div>
     </div>
     <div class="kpi-card gold" data-card="mandatory-deltas" onclick="openModal('mandatory-deltas')">
@@ -168,21 +168,21 @@
       <div class="kpi-hint">▸ Click to view details</div>
     </div>
     <div class="kpi-card" data-card="total-pl" onclick="openModal('total-pl')">
-      <div class="kpi-value">268</div>
+      <div class="kpi-value">269</div>
       <div class="kpi-label">Parking Lots</div>
       <div class="kpi-sub">Total raised</div>
       <div class="kpi-hint">▸ Click to view details</div>
     </div>
     <div class="kpi-card green" data-card="pl-closed" onclick="openModal('pl-closed')">
-      <div class="kpi-value">226</div>
+      <div class="kpi-value">227</div>
       <div class="kpi-label">PLs Closed</div>
-      <div class="kpi-sub">84.3% closure rate</div>
+      <div class="kpi-sub">84.4% closure rate</div>
       <div class="kpi-hint">▸ Click to view details</div>
     </div>
     <div class="kpi-card orange" data-card="pl-pending" onclick="openModal('pl-pending')">
-      <div class="kpi-value">34</div>
+      <div class="kpi-value">33</div>
       <div class="kpi-label">PLs Pending</div>
-      <div class="kpi-sub">30 client · 4 SAP</div>
+      <div class="kpi-sub">29 client · 4 SAP</div>
       <div class="kpi-hint">▸ Click to view details</div>
     </div>
     <div class="kpi-card gold" data-card="interfaces" onclick="openModal('interfaces')">
@@ -202,19 +202,19 @@
       <span class="phase-status-pill pill-done">✓ Complete</span>
       <div class="phase-progress"><div class="phase-pct">100%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:100%"></div></div></div>
     </div>
-    <div class="phase active">
+    <div class="phase done">
       <div class="phase-num">2</div><div class="phase-name">Exploración</div>
       <div class="phase-desc">Talleres Fit-to-Standard BA001–BA110 (BR/AMI), BPD, backlog WRICEF, cierre de deltas.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">26 Oct 2026 → 20 Nov 2026</div>
-      <span class="phase-status-pill pill-active">⚡ In Progress</span>
-      <div class="phase-progress"><div class="phase-pct">96%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-gold" style="width:96%"></div></div></div>
+      <span class="phase-status-pill pill-done">✓ Complete</span>
+      <div class="phase-progress"><div class="phase-pct">100%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:100%"></div></div></div>
     </div>
-    <div class="phase pending">
+    <div class="phase active">
       <div class="phase-num">3</div><div class="phase-name">Realización</div>
       <div class="phase-desc">Configuración, construcción WRICEF, pruebas unitarias/integración (Ciclo 1+2), UAT, QG3.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">23 Nov 2026 → 5 Mar 2027</div>
-      <span class="phase-status-pill pill-pending">Upcoming</span>
-      <div class="phase-progress"><div class="phase-pct">0%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-grey" style="width:0%"></div></div></div>
+      <span class="phase-status-pill pill-active">⚡ In Progress</span>
+      <div class="phase-progress"><div class="phase-pct">0%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-gold" style="width:0%"></div></div></div>
     </div>
     <div class="phase pending">
       <div class="phase-num">4</div><div class="phase-name">Despliegue</div>
@@ -257,13 +257,13 @@
           <td>20 Nov 2026</td>
           <td>Fin Exploración — aprobación del diseño</td>
           <td>Exploración</td>
-          <td><span class="tag tag-orange">⚡ Upcoming</span></td>
+          <td><span class="tag tag-green">✓ Done</span></td>
         </tr>
         <tr>
           <td>23 Dic 2026</td>
           <td>Configuración y pruebas unitarias completas</td>
           <td>Realización</td>
-          <td><span class="tag tag-grey">Planned</span></td>
+          <td><span class="tag tag-grey">⚡ Upcoming</span></td>
         </tr>
         <tr>
           <td>05 Mar 2027</td>
@@ -317,15 +317,15 @@
     <div class="ws-card" onclick="openModal('ws-ba')">
       <div class="ws-card-header" style="border-left:4px solid #E8A000;">
         <span class="ws-module">B&amp;A — Budget &amp; Analytics</span>
-        <span class="ws-badge tag-gold">39 Deltas + 3 Cross</span>
+        <span class="ws-badge tag-gold">39 Deltas</span>
       </div>
       <div class="ws-card-body">
-        <div class="ws-stat-row"><span class="ws-stat-label">Open / Closed / Other</span><span class="ws-stat-value">22 · 19 · 1</span></div>
-        <div class="ws-stat-row"><span class="ws-stat-label">Parking Lots</span><span class="ws-stat-value">69 total</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Open / Closed / Other</span><span class="ws-stat-value">20 · 18 · 1</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Parking Lots</span><span class="ws-stat-value">70 total</span></div>
         <div class="ws-stat-row"><span class="ws-stat-label">Key risk</span><span class="ws-stat-value">SAC + DSP scope</span></div>
         <div class="ws-mini-bar">
-          <div class="ws-mini-seg" style="background:var(--sap-red);flex:22"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-green);flex:19"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-red);flex:20"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:18"></div>
           <div class="ws-mini-seg" style="background:var(--sap-grey);flex:1"></div>
         </div>
         <div class="kpi-hint" style="margin-top:10px">▸ Click to view PL details</div>
@@ -343,7 +343,7 @@
         <div class="ws-stat-row"><span class="ws-stat-label">PLs AR</span><span class="ws-stat-value">12 Argentina scope</span></div>
         <div class="ws-mini-bar">
           <div class="ws-mini-seg" style="background:var(--sap-red);flex:14"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-green);flex:0"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:1"></div>
           <div class="ws-mini-seg" style="background:var(--sap-grey);flex:1"></div>
         </div>
         <div class="kpi-hint" style="margin-top:10px">▸ Click to view PL details</div>
@@ -356,13 +356,13 @@
         <span class="ws-badge tag-red">9 Deltas + 3 Cross</span>
       </div>
       <div class="ws-card-body">
-        <div class="ws-stat-row"><span class="ws-stat-label">Open / Closed / Other</span><span class="ws-stat-value">8 · 4 · 0</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Open / Closed / Other</span><span class="ws-stat-value">8 · 1 · 3</span></div>
         <div class="ws-stat-row"><span class="ws-stat-label">Parking Lots</span><span class="ws-stat-value">56 total (highest)</span></div>
         <div class="ws-stat-row"><span class="ws-stat-label">PLs AR</span><span class="ws-stat-value">4 Argentina scope</span></div>
         <div class="ws-mini-bar">
           <div class="ws-mini-seg" style="background:var(--sap-red);flex:8"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-green);flex:4"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-grey);flex:0"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:1"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-grey);flex:3"></div>
         </div>
         <div class="kpi-hint" style="margin-top:10px">▸ Click to view PL details</div>
       </div>
@@ -379,8 +379,8 @@
         <div class="ws-stat-row"><span class="ws-stat-label">PLs AR</span><span class="ws-stat-value">3 Argentina scope</span></div>
         <div class="ws-mini-bar">
           <div class="ws-mini-seg" style="background:var(--sap-red);flex:7"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-green);flex:0"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-grey);flex:0"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:1"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-grey);flex:1"></div>
         </div>
         <div class="kpi-hint" style="margin-top:10px">▸ Click to view PL details</div>
       </div>
@@ -397,8 +397,8 @@
         <div class="ws-stat-row"><span class="ws-stat-label">PLs AR</span><span class="ws-stat-value">4 Argentina scope</span></div>
         <div class="ws-mini-bar">
           <div class="ws-mini-seg" style="background:var(--sap-red);flex:3"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-green);flex:0"></div>
-          <div class="ws-mini-seg" style="background:var(--sap-grey);flex:0"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:1"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-grey);flex:1"></div>
         </div>
         <div class="kpi-hint" style="margin-top:10px">▸ Click to view PL details</div>
       </div>
@@ -443,17 +443,17 @@
         <div class="bar-row bar-clickable" onclick="openModal('bar-type-iface')" title="Click to view Interface deltas"><span class="bar-label">Interface</span><div class="bar-track"><div class="bar-fill" style="width:38.0%;background:var(--sap-orange);">41</div></div><span class="bar-count">41</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-type-newcfg')" title="Click to view New Configuration deltas"><span class="bar-label">New Configuration</span><div class="bar-track"><div class="bar-fill" style="width:8.3%;background:var(--sap-gold);">9</div></div><span class="bar-count">9</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-type-rep')" title="Click to view Report deltas"><span class="bar-label">Report</span><div class="bar-track"><div class="bar-fill" style="width:5.6%;background:var(--sap-mid);">6</div></div><span class="bar-count">6</span></div>
-        <div class="bar-row bar-clickable" onclick="openModal('bar-type-mig')" title="Click to view Migration deltas"><span class="bar-label">Migration</span><div class="bar-track"><div class="bar-fill" style="width:4.7%;background:var(--sap-grey);">5</div></div><span class="bar-count">5</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-type-mig')" title="Click to view Migration deltas"><span class="bar-label">Migration</span><div class="bar-track"><div class="bar-fill" style="width:4.6%;background:var(--sap-grey);">5</div></div><span class="bar-count">5</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-type-other')" title="Click to view Other type deltas"><span class="bar-label">Other</span><div class="bar-track"><div class="bar-fill" style="width:2.8%;background:#9E9E9E;">3</div></div><span class="bar-count">3</span></div>
       </div>
     </div>
     <div class="chart-card">
       <div class="chart-title">Deltas by Module <span style="font-size:10px;color:var(--sap-blue);font-weight:400;margin-left:6px;">▸ click a bar to drill in</span></div>
       <div class="bar-chart">
-        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-BANDA')" title="Click to drill into B&amp;A"><span class="bar-label">B&amp;A</span><div class="bar-track"><div class="bar-fill" style="width:36.4%;background:var(--sap-blue);">39</div></div><span class="bar-count">39</span></div>
-        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-PP')" title="Click to drill into PP"><span class="bar-label">PP</span><div class="bar-track"><div class="bar-fill" style="width:29.0%;background:var(--sap-blue);">31</div></div><span class="bar-count">31</span></div>
-        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-MM-IM')" title="Click to drill into MM-IM"><span class="bar-label">MM-IM</span><div class="bar-track"><div class="bar-fill" style="width:14.0%;background:var(--sap-blue);">15</div></div><span class="bar-count">15</span></div>
-        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-CO')" title="Click to drill into CO"><span class="bar-label">CO</span><div class="bar-track"><div class="bar-fill" style="width:8.4%;background:var(--sap-blue);">9</div></div><span class="bar-count">9</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-BANDA')" title="Click to drill into B&amp;A"><span class="bar-label">B&amp;A</span><div class="bar-track"><div class="bar-fill" style="width:36.1%;background:var(--sap-blue);">39</div></div><span class="bar-count">39</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-PP')" title="Click to drill into PP"><span class="bar-label">PP</span><div class="bar-track"><div class="bar-fill" style="width:28.7%;background:var(--sap-blue);">31</div></div><span class="bar-count">31</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-MM-IM')" title="Click to drill into MM-IM"><span class="bar-label">MM-IM</span><div class="bar-track"><div class="bar-fill" style="width:13.9%;background:var(--sap-blue);">15</div></div><span class="bar-count">15</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-mod-CO')" title="Click to drill into CO"><span class="bar-label">CO</span><div class="bar-track"><div class="bar-fill" style="width:8.3%;background:var(--sap-blue);">9</div></div><span class="bar-count">9</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-mod-MM-PUR')" title="Click to drill into MM-PUR"><span class="bar-label">MM-PUR</span><div class="bar-track"><div class="bar-fill" style="width:6.5%;background:var(--sap-blue);">7</div></div><span class="bar-count">7</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-mod-BANDA_+_CO')" title="Click to drill into B&amp;A + CO"><span class="bar-label">B&amp;A + CO</span><div class="bar-track"><div class="bar-fill" style="width:2.8%;background:var(--sap-blue);">3</div></div><span class="bar-count">3</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-mod-SD')" title="Click to drill into SD"><span class="bar-label">SD</span><div class="bar-track"><div class="bar-fill" style="width:2.8%;background:var(--sap-blue);">3</div></div><span class="bar-count">3</span></div>
@@ -463,15 +463,15 @@
     <div class="chart-card">
       <div class="chart-title">Parking Lots by Status <span style="font-size:10px;color:var(--sap-blue);font-weight:400;margin-left:6px;">▸ click a bar to drill in</span></div>
       <div class="bar-chart">
-        <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Cerrado')" title="Click to view Cerrado items"><span class="bar-label">Cerrado</span><div class="bar-track"><div class="bar-fill" style="width:81.7%;background:var(--sap-green);">219</div></div><span class="bar-count">219</span></div>
-        <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Pendiente_Cliente')" title="Click to view Pendiente Cliente items"><span class="bar-label">Pendiente Cliente</span><div class="bar-track"><div class="bar-fill" style="width:11.2%;background:var(--sap-red);">30</div></div><span class="bar-count">30</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Cerrado')" title="Click to view Cerrado items"><span class="bar-label">Cerrado</span><div class="bar-track"><div class="bar-fill" style="width:81.8%;background:var(--sap-green);">220</div></div><span class="bar-count">220</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Pendiente_Cliente')" title="Click to view Pendiente Cliente items"><span class="bar-label">Pendiente Cliente</span><div class="bar-track"><div class="bar-fill" style="width:10.8%;background:var(--sap-red);">29</div></div><span class="bar-count">29</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Entregado_por_SAP')" title="Click to view Entregado por SAP items"><span class="bar-label">Entregado por SAP</span><div class="bar-track"><div class="bar-fill" style="width:1.9%;background:var(--sap-grey);">5</div></div><span class="bar-count">5</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Pendiente_SAP')" title="Click to view Pendiente SAP items"><span class="bar-label">Pendiente SAP</span><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:var(--sap-orange);">4</div></div><span class="bar-count">4</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Cerrado_Pasa_a_Mejora_Continua')" title="Click to view Cerrado-Pasa a Mejora Continua items"><span class="bar-label">Cerrado-Pasa a Mejora Continua</span><div class="bar-track"><div class="bar-fill" style="width:1.5%;background:var(--sap-green);">4</div></div><span class="bar-count">4</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Cerrado_Duplicidad')" title="Click to view Cerrado-Duplicidad items"><span class="bar-label">Cerrado-Duplicidad</span><div class="bar-track"><div class="bar-fill" style="width:1.1%;background:var(--sap-green);">3</div></div><span class="bar-count">3</span></div>
+        <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Entregado_por_TX')" title="Click to view Entregado por TX items"><span class="bar-label">Entregado por TX</span><div class="bar-track"><div class="bar-fill" style="width:0.7%;background:var(--sap-grey);">2</div></div><span class="bar-count">2</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Aprobado')" title="Click to view Aprobado items"><span class="bar-label">Aprobado</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:var(--sap-grey);">1</div></div><span class="bar-count">1</span></div>
         <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Cambio_de_alcance')" title="Click to view Cambio de alcance items"><span class="bar-label">Cambio de alcance</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:var(--sap-grey);">1</div></div><span class="bar-count">1</span></div>
-        <div class="bar-row bar-clickable" onclick="openModal('bar-plstat-Entregado_por_TX')" title="Click to view Entregado por TX items"><span class="bar-label">Entregado por TX</span><div class="bar-track"><div class="bar-fill" style="width:0.4%;background:var(--sap-grey);">1</div></div><span class="bar-count">1</span></div>
       </div>
     </div>
   </div>
@@ -491,135 +491,15 @@
         <tr class="row-clickable" onclick="openModal('delta-DEL-MM-01')" title="Click to view full details for DEL-MM-01">
           <td><strong style="color:var(--sap-blue)">DEL-MM-01</strong></td>
           <td>MM-IM</td>
-          <td>Generar reporte para identificar si un lote está vencido</td>
+          <td>Gestión de materiales</td>
           <td><span class="tag tag-red">1 - Obligatorio</span></td>
           <td>Reporte</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-PP-02')" title="Click to view full details for DEL-PP-02">
-          <td><strong style="color:var(--sap-blue)">DEL-PP-02</strong></td>
-          <td>PP</td>
-          <td>MX - Orden Producción - Creación en sistema NCA MX</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Interfaz</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-PP-61')" title="Click to view full details for DEL-PP-61">
-          <td><strong style="color:var(--sap-blue)">DEL-PP-61</strong></td>
-          <td>PP</td>
-          <td>Interfaz para registro de Actividades en base a SGL</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Interfaz</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-MM-64')" title="Click to view full details for DEL-MM-64">
-          <td><strong style="color:var(--sap-blue)">DEL-MM-64</strong></td>
-          <td>Migracion</td>
-          <td>Carga inicial de Lotes Logísticos con sus características</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Conversion/Migración</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-70')" title="Click to view full details for DEL-B&amp;A-70">
-          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-70</strong></td>
-          <td>B&amp;A</td>
-          <td>Orden de costeo y cascadeo (estructura cuantitativa para Flexibilizado)</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Nueva Configuración</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-80')" title="Click to view full details for DEL-B&amp;A-80">
-          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-80</strong></td>
-          <td>B&amp;A</td>
-          <td>Orden de cascadeo Budget - relación consumo material cluster</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-83')" title="Click to view full details for DEL-B&amp;A-83">
-          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-83</strong></td>
-          <td>B&amp;A</td>
-          <td>En reporte de Voces Originarias, considerar datos de Ternium</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-AR-CO-84')" title="Click to view full details for DEL-AR-CO-84">
-          <td><strong style="color:var(--sap-blue)">DEL-AR-CO-84</strong></td>
-          <td>CO</td>
-          <td>Impacto de costos indirectos de importación</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-AR-PP-85')" title="Click to view full details for DEL-AR-PP-85">
-          <td><strong style="color:var(--sap-blue)">DEL-AR-PP-85</strong></td>
-          <td>PP</td>
-          <td>Interfaz NCA</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Interfaz</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-86')" title="Click to view full details for DEL-B&amp;A-86">
-          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-86</strong></td>
-          <td>B&amp;A</td>
-          <td>Valuaciones: Definición entregada por TX 20/08</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Nueva Configuración</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-AR-CO-87')" title="Click to view full details for DEL-AR-CO-87">
-          <td><strong style="color:var(--sap-blue)">DEL-AR-CO-87</strong></td>
-          <td>CO</td>
-          <td>Costo de fletes en compras nacionales sin asignar al proyecto</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-BR-PP-96')" title="Click to view full details for DEL-BR-PP-96">
-          <td><strong style="color:var(--sap-blue)">DEL-BR-PP-96</strong></td>
-          <td>PP</td>
-          <td>Tipos de actividades</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Conversion/Migración</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-BR-PP-96b')" title="Click to view full details for DEL-BR-PP-96 (b)">
-          <td><strong style="color:var(--sap-blue)">DEL-BR-PP-96</strong></td>
-          <td>PP</td>
-          <td>Calculo de Costes standard desde BTP → SAP</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Conversion/Migración</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-98')" title="Click to view full details for DEL-B&amp;A-98">
-          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-98</strong></td>
-          <td>B&amp;A</td>
-          <td>Modificación cálculo variación de precios futuro genuina</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-99')" title="Click to view full details for DEL-B&amp;A-99">
-          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-99</strong></td>
-          <td>B&amp;A</td>
-          <td>Stock de inventario en Budget</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
-          <td><span class="tag tag-orange">Creado</span></td>
-        </tr>
-        <tr class="row-clickable" onclick="openModal('delta-DEL-BR-MM-96')" title="Click to view full details for DEL-BR-MM-96">
-          <td><strong style="color:var(--sap-blue)">DEL-BR-MM-96</strong></td>
-          <td>MM-PUR</td>
-          <td>Compras Shreveport disparadas por Venta MX, aperturar en sociedad correspondiente</td>
-          <td><span class="tag tag-red">1 - Obligatorio</span></td>
-          <td>Enhacement</td>
           <td><span class="tag tag-orange">Creado</span></td>
         </tr>
         <tr class="row-clickable" onclick="openModal('delta-DEL-CO-46')" title="Click to view full details for DEL-CO-46">
           <td><strong style="color:var(--sap-blue)">DEL-CO-46</strong></td>
           <td>B&amp;A + CO</td>
-          <td>Cálculo de Costo Estándar sin Estructura Cuantitativa</td>
+          <td>Budget</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
           <td>Enhacement</td>
           <td><span class="tag tag-orange">Creado</span></td>
@@ -627,15 +507,23 @@
         <tr class="row-clickable" onclick="openModal('delta-DEL-MM-71')" title="Click to view full details for DEL-MM-71">
           <td><strong style="color:var(--sap-blue)">DEL-MM-71</strong></td>
           <td>MM-IM</td>
-          <td>Tratamiento de los movimientos del sistema NCA Granel</td>
+          <td>Gestión de materiales</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
+          <td>Interfaz</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-PP-02')" title="Click to view full details for DEL-PP-02">
+          <td><strong style="color:var(--sap-blue)">DEL-PP-02</strong></td>
+          <td>PP</td>
+          <td>Producción</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
           <td>Interfaz</td>
           <td><span class="tag tag-orange">Creado</span></td>
         </tr>
         <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-43')" title="Click to view full details for DEL-B&amp;A-43">
           <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-43</strong></td>
           <td>B&amp;A</td>
-          <td>Tarifas Plan de las Actividades de Producción en S/4HANA</td>
+          <td>Budget</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
           <td>Nueva Configuración</td>
           <td><span class="tag tag-orange">Creado</span></td>
@@ -643,7 +531,7 @@
         <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-44')" title="Click to view full details for DEL-B&amp;A-44">
           <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-44</strong></td>
           <td>B&amp;A</td>
-          <td>Plan en las Cuentas de Centros de Costo en S/4HANA</td>
+          <td>Budget</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
           <td>Nueva Configuración</td>
           <td><span class="tag tag-orange">Creado</span></td>
@@ -651,7 +539,7 @@
         <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-45')" title="Click to view full details for DEL-B&amp;A-45">
           <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-45</strong></td>
           <td>B&amp;A</td>
-          <td>Cálculo de Costo Estándar sin Estructura Cuantitativa</td>
+          <td>Budget</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
           <td>Interfaz</td>
           <td><span class="tag tag-orange">Creado</span></td>
@@ -659,32 +547,144 @@
         <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-51')" title="Click to view full details for DEL-B&amp;A-51">
           <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-51</strong></td>
           <td>B&amp;A</td>
-          <td>Fuentes Rentabilidad - ventas y costos</td>
+          <td>Rentabilidad</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
+          <td>Nueva Configuración</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-PP-61')" title="Click to view full details for DEL-PP-61">
+          <td><strong style="color:var(--sap-blue)">DEL-PP-61</strong></td>
+          <td>PP</td>
+          <td>Producción</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Interfaz</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-MM-64')" title="Click to view full details for DEL-MM-64">
+          <td><strong style="color:var(--sap-blue)">DEL-MM-64</strong></td>
+          <td>Migracion</td>
+          <td>Gestión de materiales</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Conversion/Migración</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-70')" title="Click to view full details for DEL-B&amp;A-70">
+          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-70</strong></td>
+          <td>B&amp;A</td>
+          <td>Flexibilizado</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
           <td>Nueva Configuración</td>
           <td><span class="tag tag-orange">Creado</span></td>
         </tr>
         <tr class="row-clickable" onclick="openModal('delta-DEL-PP-69')" title="Click to view full details for DEL-PP-69">
           <td><strong style="color:var(--sap-blue)">DEL-PP-69</strong></td>
           <td>PP</td>
-          <td>NCA - Maquila intercompany</td>
+          <td>Producción</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
           <td>Interfaz</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-80')" title="Click to view full details for DEL-B&amp;A-80">
+          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-80</strong></td>
+          <td>B&amp;A</td>
+          <td>Budget</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Enhacement</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-83')" title="Click to view full details for DEL-B&amp;A-83">
+          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-83</strong></td>
+          <td>B&amp;A</td>
+          <td>Reportes BI</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Enhacement</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-AR-CO-84')" title="Click to view full details for DEL-AR-CO-84">
+          <td><strong style="color:var(--sap-blue)">DEL-AR-CO-84</strong></td>
+          <td>CO</td>
+          <td>Costos</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Enhacement</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-AR-PP-85')" title="Click to view full details for DEL-AR-PP-85">
+          <td><strong style="color:var(--sap-blue)">DEL-AR-PP-85</strong></td>
+          <td>PP</td>
+          <td>Producción</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Interfaz</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-86')" title="Click to view full details for DEL-B&amp;A-86">
+          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-86</strong></td>
+          <td>B&amp;A</td>
+          <td>Flexibilizado</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Nueva Configuración</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-AR-CO-87')" title="Click to view full details for DEL-AR-CO-87">
+          <td><strong style="color:var(--sap-blue)">DEL-AR-CO-87</strong></td>
+          <td>CO</td>
+          <td>Costos</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Enhacement</td>
           <td><span class="tag tag-orange">Creado</span></td>
         </tr>
         <tr class="row-clickable" onclick="openModal('delta-DEL-AR-PP-88')" title="Click to view full details for DEL-AR-PP-88">
           <td><strong style="color:var(--sap-blue)">DEL-AR-PP-88</strong></td>
           <td>PP</td>
-          <td>Interfaz SGL</td>
+          <td>Producción</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
           <td>Interfaz</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-BR-PP-96')" title="Click to view full details for DEL-BR-PP-96">
+          <td><strong style="color:var(--sap-blue)">DEL-BR-PP-96</strong></td>
+          <td>PP</td>
+          <td>Producción</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Conversion/Migración</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-BR-PP-96')" title="Click to view full details for DEL-BR-PP-96">
+          <td><strong style="color:var(--sap-blue)">DEL-BR-PP-96</strong></td>
+          <td>PP</td>
+          <td>Producción</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Conversion/Migración</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-98')" title="Click to view full details for DEL-B&amp;A-98">
+          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-98</strong></td>
+          <td>B&amp;A</td>
+          <td>Budget</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Enhacement</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-99')" title="Click to view full details for DEL-B&amp;A-99">
+          <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-99</strong></td>
+          <td>B&amp;A</td>
+          <td>Budget</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
+          <td>Enhacement</td>
           <td><span class="tag tag-orange">Creado</span></td>
         </tr>
         <tr class="row-clickable" onclick="openModal('delta-DEL-B&amp;A-106')" title="Click to view full details for DEL-B&amp;A-106">
           <td><strong style="color:var(--sap-blue)">DEL-B&amp;A-106</strong></td>
           <td>B&amp;A</td>
-          <td>Incluir botón de Eliminar en ajustes de variaciones</td>
+          <td>Budget</td>
           <td><span class="tag tag-gold">2 - Importante</span></td>
+          <td>Enhacement</td>
+          <td><span class="tag tag-orange">Creado</span></td>
+        </tr>
+        <tr class="row-clickable" onclick="openModal('delta-DEL-BR-MM-96')" title="Click to view full details for DEL-BR-MM-96">
+          <td><strong style="color:var(--sap-blue)">DEL-BR-MM-96</strong></td>
+          <td>MM-PUR</td>
+          <td>Gestión de materiales</td>
+          <td><span class="tag tag-red">1 - Obligatorio</span></td>
           <td>Enhacement</td>
           <td><span class="tag tag-orange">Creado</span></td>
         </tr>
@@ -698,7 +698,7 @@
       <span class="table-title">Items Awaiting Client or SAP Response</span>
       <span style="display:flex;align-items:center;gap:12px">
         <span style="font-size:10px;color:var(--sap-blue);">▸ click a row to view pending PL list</span>
-        <span class="tag tag-orange">34 open items</span>
+        <span class="tag tag-orange">33 open items</span>
       </span>
     </div>
     <table>
@@ -706,9 +706,9 @@
       <tbody>
         <tr class="row-clickable" onclick="openModal('pl-pending-mod-MM_IM')" title="Click to view pending PLs for MM-IM">
           <td><strong style="color:var(--sap-blue)">MM-IM</strong></td>
-          <td>9</td>
+          <td>8</td>
           <td>0</td>
-          <td><span class="tag tag-orange">9</span></td>
+          <td><span class="tag tag-orange">8</span></td>
           <td>Design Impact</td>
         </tr>
         <tr class="row-clickable" onclick="openModal('pl-pending-mod-PP')" title="Click to view pending PLs for PP">
@@ -764,8 +764,9 @@
       <table style="font-size:12px">
         <thead><tr><th>Risk</th><th>Impact</th><th>Owner</th></tr></thead>
         <tbody>
-          <tr><td>81 open deltas entering Realize with no approved solution</td><td><span class="tag tag-red">High</span></td><td>PMO</td></tr>          <tr><td>NCA MX interfaces (mandatory PP deltas) undefined</td><td><span class="tag tag-red">High</span></td><td>PP WS Lead</td></tr>
-          <tr><td>30 PLs pending client response — blocking configuration</td><td><span class="tag tag-orange">Medium</span></td><td>Client SMEs</td></tr>
+          <tr><td>81 open deltas entering Realize with no approved solution</td><td><span class="tag tag-red">High</span></td><td>PMO</td></tr>
+          <tr><td>NCA MX interfaces (mandatory PP deltas) undefined</td><td><span class="tag tag-red">High</span></td><td>PP WS Lead</td></tr>
+          <tr><td>29 PLs pending client response — blocking configuration</td><td><span class="tag tag-orange">Medium</span></td><td>Client SMEs</td></tr>
           <tr><td>B&amp;A SAC scope creep (enhancements out of SOW)</td><td><span class="tag tag-orange">Medium</span></td><td>B&amp;A Lead</td></tr>
           <tr><td>CO PLs highest volume (56) — standard cost design risk</td><td><span class="tag tag-orange">Medium</span></td><td>CO WS Lead</td></tr>
         </tbody>
@@ -778,7 +779,7 @@
         <tbody>
           <tr><td>1</td><td>Prioritize resolution of 16 open Priority-1 deltas before Realize entry</td><td>Explore → Realize</td></tr>
           <tr><td>2</td><td>Schedule interface design sessions for all 41 Interface-type deltas</td><td>Explore</td></tr>
-          <tr><td>3</td><td>Escalate 30 client-pending PLs in next Steering Committee</td><td>Governance</td></tr>
+          <tr><td>3</td><td>Escalate 29 client-pending PLs in next Steering Committee</td><td>Governance</td></tr>
           <tr><td>4</td><td>Conduct GoLive strategy session for Permanent vs Temporary GAPs</td><td>Explore</td></tr>
           <tr><td>5</td><td>Baseline project plan in MS Project with Realize milestones</td><td>Prepare → Realize</td></tr>
         </tbody>
@@ -789,7 +790,7 @@
 </main>
 
 <footer>
-  Ternium FIN_CO_COGM Implementation Status Report · Auto-generated from source xlsx · November 20, 2026 · SAP Global Delivery Hub Americas
+  Ternium FIN_CO_COGM Implementation Status Report · Auto-generated from source xlsx · November 23, 2026 · SAP Global Delivery Hub Americas
 </footer>
 
 <!-- MODAL -->
@@ -825,7 +826,7 @@
 <script>
 const CARD_DATA = {
   'total-deltas': {
-    title: 'Total Deltas / GAPs — 107 Items',
+    title: 'Total Deltas / GAPs — 108 Items',
     tableLabel: 'All Deltas by Module',
     headers: ['Module', 'Total Deltas', 'Open', 'Top Type'],
     rows: [
@@ -833,14 +834,14 @@ const CARD_DATA = {
       ['PP','31','28','Interfaz'],
       ['MM-IM','15','14','Interfaz'],
       ['CO','9','6','Enhacement'],
-      ['MM-PUR','6','6','Interfaz'],
+      ['MM-PUR','7','7','Interfaz'],
       ['B&amp;A + CO','3','2','Enhacement'],
       ['SD','3','3','Interfaz'],
       ['Migracion','1','1','Conversion/Migración']
     ]
   },
   'open-deltas': {
-    title: 'Open Deltas (Creado) — 80 Items',
+    title: 'Open Deltas (Creado) — 81 Items',
     tableLabel: 'Open Deltas requiring resolution',
     headers: ['Delta ID', 'Module', 'Description', 'Priority', 'Type'],
     rows: [
@@ -868,7 +869,7 @@ const CARD_DATA = {
     ]
   },
   'mandatory-deltas': {
-    title: 'Mandatory Deltas (Priority 1) — 21 GoLive Blockers',
+    title: 'Mandatory Deltas (Priority 1) — 22 GoLive Blockers',
     tableLabel: 'Priority 1 – must be resolved before GoLive',
     headers: ['Delta ID', 'Module', 'Description', 'Status', 'Type'],
     rows: [
@@ -892,7 +893,8 @@ const CARD_DATA = {
       ['DEL-BR-PP-96','PP','Producción','Creado','Conversion/Migración'],
       ['DEL-BR-PP-96','PP','Producción','Creado','Conversion/Migración'],
       ['DEL-B&amp;A-98','B&amp;A','Budget','Creado','Enhacement'],
-      ['DEL-B&amp;A-99','B&amp;A','Budget','Creado','Enhacement']
+      ['DEL-B&amp;A-99','B&amp;A','Budget','Creado','Enhacement'],
+      ['DEL-BR-MM-96','MM-PUR','Gestión de materiales','Creado','Enhacement']
     ]
   },
   'total-pl': {
@@ -903,7 +905,7 @@ const CARD_DATA = {
       ['B&amp;A','70','65','2','2'],
       ['CO','51','49','1','0'],
       ['PP','34','28','6','0'],
-      ['MM-IM','28','14','9','0'],
+      ['MM-IM','28','14','8','0'],
       ['AR-PP','25','20','5','0'],
       ['MM-PUR','17','12','3','2'],
       ['SD','13','9','4','0'],
@@ -938,11 +940,11 @@ const CARD_DATA = {
     ]
   },
   'pl-pending': {
-    title: 'Parking Lots Pending — 34 Open',
+    title: 'Parking Lots Pending — 33 Open',
     tableLabel: 'Items awaiting response — escalation required',
     headers: ['Module', 'Pending Client', 'Pending SAP', 'Total', 'Risk'],
     rows: [
-      ['MM-IM','9','0','9','Medium'],
+      ['MM-IM','8','0','8','Medium'],
       ['PP','6','0','6','Medium'],
       ['MM-PUR','3','2','5','Medium'],
       ['AR-PP','5','0','5','Medium'],
@@ -952,8 +954,8 @@ const CARD_DATA = {
     ]
   },
   'interfaces': {
-    title: 'Interfaces &amp; Enhancements — 84 Items',
-    tableLabel: '41 Interface-type + 43 Enhancement-type deltas',
+    title: 'Interfaces &amp; Enhancements — 85 Items',
+    tableLabel: '41 Interface-type + 44 Enhancement-type deltas',
     headers: ['Delta ID', 'Module', 'Description', 'Type', 'Priority'],
     rows: [
       ['DEL-CO-46','B&amp;A + CO','Budget','Enhacement','2 - Importante'],
@@ -1039,7 +1041,8 @@ const CARD_DATA = {
       ['DEL-B&amp;A-103','B&amp;A','Budget','Enhacement','3 - Deseable'],
       ['DEL-B&amp;A-104','B&amp;A','Budget','Enhacement','3 - Deseable'],
       ['DEL-B&amp;A-105','B&amp;A','Budget','Enhacement','2 - Importante'],
-      ['DEL-B&amp;A-106','B&amp;A','Budget','Enhacement','2 - Importante']
+      ['DEL-B&amp;A-106','B&amp;A','Budget','Enhacement','2 - Importante'],
+      ['DEL-BR-MM-96','MM-PUR','Gestión de materiales','Enhacement','1 - Obligatorio']
     ]
   },
   'ws-pp': {
@@ -1224,7 +1227,7 @@ const CARD_DATA = {
       ['PL-BR-AMI-MM-240','MM-IM','WSBR020-Maestro de Materiales','Impacto del costo de flete en el proceso de traslado de material entre plan','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-241','MM-IM','WSBR020-Maestro de Materiales','Manejo de la estrategia para el uso de Material Cluster en cada país','2 - Impacta la Configuración','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-249','MM-IM','WSBR110-Impacto en compras y traslados','Impacto real en FIFO de costos de fletes/trasnportes en compras, que se hac','1 - Impacta el Diseño','2-Definición para Configurar','Entregado por SAP'],
-      ['PL-BR-AMI-MM-250','MM-IM','WSBR110-Impacto en compras y traslados','Verificar si los materiales ya cumplen con el control de precio y no sufren','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
+      ['PL-BR-AMI-MM-250','MM-IM','WSBR110-Impacto en compras y traslados','Verificar si los materiales ya cumplen con el control de precio y no sufren','1 - Impacta el Diseño','1-Definición del Negocio','Entregado por TX'],
       ['PL-BR-AMI-MM-251','MM-IM','WSBR110-Impacto en compras y traslados','Confirmar que Exitos este contemplado el ajuste de precios para todos los p','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-256','MM-IM','WSBR110-Impacto en compras y traslados','Como asociar los gastos de transportacion, importación para EU, CentroAmeri','1 - Impacta el Diseño','1-Definición del Negocio','Cerrado-Duplicidad'],
       ['PL-BR-AMI-MM-257','MM-IM','WSBR110-Impacto en compras y traslados','Como asociar los gatos de transportacion, importación para EU, CentroAmeric','1 - Impacta el Diseño','1-Definición del Negocio','Entregado por SAP'],
@@ -1364,7 +1367,7 @@ const CARD_DATA = {
 
   // ── bar-drill: Deltas by Status ───────────────────────────────────────────
   'bar-status-Creado': {
-    title: 'Open Deltas — Creado (80 items)',
+    title: 'Open Deltas — Creado (81 items)',
     tableLabel: 'All deltas with status Creado (awaiting resolution)',
     headers: ['Delta ID', 'Module', 'Description', 'Priority', 'Status', 'Type'],
     rows: [
@@ -1447,7 +1450,8 @@ const CARD_DATA = {
       ['DEL-B&amp;A-97','B&amp;A','Budget','3 - Deseable','Creado','Enhacement'],
       ['DEL-B&amp;A-98','B&amp;A','Budget','1 - Obligatorio','Creado','Enhacement'],
       ['DEL-B&amp;A-99','B&amp;A','Budget','1 - Obligatorio','Creado','Enhacement'],
-      ['DEL-B&amp;A-106','B&amp;A','Budget','2 - Importante','Creado','Enhacement']
+      ['DEL-B&amp;A-106','B&amp;A','Budget','2 - Importante','Creado','Enhacement'],
+      ['DEL-BR-MM-96','MM-PUR','Gestión de materiales','1 - Obligatorio','Creado','Enhacement']
     ]
   },
   'bar-status-Cerrado': {
@@ -1508,7 +1512,7 @@ const CARD_DATA = {
 
   // ── bar-drill: Deltas by Type ─────────────────────────────────────────────
   'bar-type-enh': {
-    title: 'Enhancement Deltas (43 items)',
+    title: 'Enhancement Deltas (44 items)',
     tableLabel: 'All Enhancement-type deltas',
     headers: ['Delta ID', 'Module', 'Description', 'Status', 'Type'],
     rows: [
@@ -1554,7 +1558,8 @@ const CARD_DATA = {
       ['DEL-B&amp;A-103','B&amp;A','Budget','Cerrado','Enhacement'],
       ['DEL-B&amp;A-104','B&amp;A','Budget','Cerrado','Enhacement'],
       ['DEL-B&amp;A-105','B&amp;A','Budget','Cerrado','Enhacement'],
-      ['DEL-B&amp;A-106','B&amp;A','Budget','Creado','Enhacement']
+      ['DEL-B&amp;A-106','B&amp;A','Budget','Creado','Enhacement'],
+      ['DEL-BR-MM-96','MM-PUR','Gestión de materiales','Creado','Enhacement']
     ]
   },
   'bar-type-iface': {
@@ -1756,13 +1761,14 @@ const CARD_DATA = {
       ['DEL-AR-CO-89','CO','Costos','1 - Obligatorio','Aprobado','Enhacement'],
       ['DEL-AR-CO-90','CO','Costos','1 - Obligatorio','Aprobado','Enhacement'],
       ['DEL-AR-CO-94','CO','Costos','1 - Obligatorio','Aprobado','Conversion/Migración']
-    ] }, 'bar-mod-MM-PUR': { title: 'MM-PUR Module — 6 Deltas', tableLabel: 'All 6 deltas for module MM-PUR', headers: ['Delta ID','Module','Description','Priority','Status','Type'], rows: [
+    ] }, 'bar-mod-MM-PUR': { title: 'MM-PUR Module — 7 Deltas', tableLabel: 'All 7 deltas for module MM-PUR', headers: ['Delta ID','Module','Description','Priority','Status','Type'], rows: [
       ['DEL-MM-10','MM-PUR','Producción','','Creado','Interfaz'],
       ['DEL-MM-14','MM-PUR','Gestión de materiales','','Creado','Interfaz'],
       ['DEL-MM-18','MM-PUR','Gestión de materiales','','Creado','Enhacement'],
       ['DEL-MM-27','MM-PUR','Gestión de materiales','','Creado','Interfaz'],
       ['DEL-MM-29','MM-PUR','Gestión de materiales','','Creado','Interfaz'],
-      ['DEL-MM-55','MM-PUR','Gestión de materiales','','Creado','Cambio Operativo TX']
+      ['DEL-MM-55','MM-PUR','Gestión de materiales','','Creado','Cambio Operativo TX'],
+      ['DEL-BR-MM-96','MM-PUR','Gestión de materiales','1 - Obligatorio','Creado','Enhacement']
     ] }, 'bar-mod-BANDA_+_CO': { title: 'B&amp;A + CO Module — 3 Deltas', tableLabel: 'All 3 deltas for module B&amp;A + CO', headers: ['Delta ID','Module','Description','Priority','Status','Type'], rows: [
       ['DEL-CO-46','B&amp;A + CO','Budget','2 - Importante','Creado','Enhacement'],
       ['DEL-CROSS-52','B&amp;A + CO','Reportes BI','','Cerrado','Nueva Configuración'],
@@ -2004,7 +2010,7 @@ const CARD_DATA = {
       ['PL-B&amp;A-268','B&amp;A','Correo Ternium (6/11)','Cargar precios en monedas diferentes a USD.','2 - Impacta la Configuración','2-Definición para Configurar','Cerrado-Pasa a Mejora Continua'],
       ['PL-B&amp;A-269','B&amp;A','Correo Ternium (6/11)','Cargar en UM diferentes a la Unidad de medida base y que el programa convie','2 - Impacta la Configuración','2-Definición para Configurar','Cerrado-Pasa a Mejora Continua'],
       ['PL-B&amp;A-270','B&amp;A','Correo Ternium (6/11)','Aplique a los precios la logica de polinomica, descalce','2 - Impacta la Configuración','2-Definición para Configurar','Cerrado-Pasa a Mejora Continua']
-    ] }, 'bar-plstat-Pendiente_Cliente': { title: 'Parking Lots — Pendiente Cliente (30 items)', tableLabel: 'All PL items with status Pendiente Cliente', headers: ['PL ID','Module','Workstream','Description','Priority','Type','Status'], rows: [
+    ] }, 'bar-plstat-Pendiente_Cliente': { title: 'Parking Lots — Pendiente Cliente (29 items)', tableLabel: 'All PL items with status Pendiente Cliente', headers: ['PL ID','Module','Workstream','Description','Priority','Type','Status'], rows: [
       ['PL-MM-020','MM-PUR','020 - Maestro de materiales','Impacto de cambio de código de material en países con PP y Ventas implement','4 - Otros','2-Definición para Configurar','Pendiente Cliente'],
       ['PL-CO-030','CO','030 - Datos maestros de contabilidad y costos','Definición cuentas contables OBYC','9 - Realize: Impacto Alto','2-Definición para Configurar','Pendiente Cliente'],
       ['PL-MM-045','MM-IM','040 - Contabilidad de Gastos Generales y Cálc','Cambio de característica del lote de Semielaborado o Terminado','6 - Impacta el Diseño interfaces','2-Definición para Configurar','Pendiente Cliente'],
@@ -2024,7 +2030,6 @@ const CARD_DATA = {
       ['PL-BR-AMI-EO-236','MM-IM','WSBR010-Estructura Organizativa','Confirmación de los centros en alcance para cada paíse de la 3r fase','3 - Impacto Organizacional','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-240','MM-IM','WSBR020-Maestro de Materiales','Impacto del costo de flete en el proceso de traslado de material entre plan','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-241','MM-IM','WSBR020-Maestro de Materiales','Manejo de la estrategia para el uso de Material Cluster en cada país','2 - Impacta la Configuración','1-Definición del Negocio','Pendiente Cliente'],
-      ['PL-BR-AMI-MM-250','MM-IM','WSBR110-Impacto en compras y traslados','Verificar si los materiales ya cumplen con el control de precio y no sufren','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-251','MM-IM','WSBR110-Impacto en compras y traslados','Confirmar que Exitos este contemplado el ajuste de precios para todos los p','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-MM-259','MM-IM','WSBR110-Impacto en compras y traslados','Envio de meetin para revisar el proceso de traslados, maquila en EU','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
       ['PL-BR-AMI-PP-243','PP','WSBR043 – Producción por Procesos','Proceso de Piso de planta  --&gt; MES  --&gt;. S/4HANA - Custo standard no ','1 - Impacta el Diseño','1-Definición del Negocio','Pendiente Cliente'],
@@ -2502,12 +2507,13 @@ const CARD_DATA = {
       ['PL-B&amp;A-268','B&amp;A','Correo Ternium (6/11)','Cargar precios en monedas diferentes a USD.','2 - Impacta la Configuración','2-Definición para Configurar','Cerrado-Pasa a Mejora Continua'],
       ['PL-B&amp;A-269','B&amp;A','Correo Ternium (6/11)','Cargar en UM diferentes a la Unidad de medida base y que el programa convie','2 - Impacta la Configuración','2-Definición para Configurar','Cerrado-Pasa a Mejora Continua'],
       ['PL-B&amp;A-270','B&amp;A','Correo Ternium (6/11)','Aplique a los precios la logica de polinomica, descalce','2 - Impacta la Configuración','2-Definición para Configurar','Cerrado-Pasa a Mejora Continua']
+    ] }, 'bar-plstat-Entregado_por_TX': { title: 'Parking Lots — Entregado por TX (2 items)', tableLabel: 'All PL items with status Entregado por TX', headers: ['PL ID','Module','Workstream','Description','Priority','Type','Status'], rows: [
+      ['PL-BR-AMI-CO-238','CO','WSBR020-Maestro de Materiales','Tipos de materiales para control y determinación de precio S3','2 - Impacta la Configuración','1-Definición del Negocio','Entregado por TX'],
+      ['PL-BR-AMI-MM-250','MM-IM','WSBR110-Impacto en compras y traslados','Verificar si los materiales ya cumplen con el control de precio y no sufren','1 - Impacta el Diseño','1-Definición del Negocio','Entregado por TX']
     ] }, 'bar-plstat-Aprobado': { title: 'Parking Lots — Aprobado (1 items)', tableLabel: 'All PL items with status Aprobado', headers: ['PL ID','Module','Workstream','Description','Priority','Type','Status'], rows: [
       ['PL-AR-MM-199','AR-MM-IM','AR110 - Impacto en compras','Revisar proceso de baja a consumo interno y alta con X61 (Mov NCA 362 / 157','1 - Impacta el Diseño','1-Definición del Negocio','Aprobado']
     ] }, 'bar-plstat-Cambio_de_alcance': { title: 'Parking Lots — Cambio de alcance (1 items)', tableLabel: 'All PL items with status Cambio de alcance', headers: ['PL ID','Module','Workstream','Description','Priority','Type','Status'], rows: [
       ['PL-B&amp;A-224','B&amp;A','Validación REX Sesión II- 28/09/26','Usuarias solicitan validaciones en carga archivo plano','2 - Impacta la Configuración','2-Definición para Configurar','Cambio de alcance']
-    ] }, 'bar-plstat-Entregado_por_TX': { title: 'Parking Lots — Entregado por TX (1 items)', tableLabel: 'All PL items with status Entregado por TX', headers: ['PL ID','Module','Workstream','Description','Priority','Type','Status'], rows: [
-      ['PL-BR-AMI-CO-238','CO','WSBR020-Maestro de Materiales','Tipos de materiales para control y determinación de precio S3','2 - Impacta la Configuración','1-Definición del Negocio','Entregado por TX']
     ] },
 
   // ── Open Priority table: per-delta detail cards ───────────────────────────
@@ -2817,7 +2823,7 @@ const CARD_DATA = {
       ['Macro Process','Budget'],
       ['Process','Budget - Costos del producto'],
       ['Short Description','Stock de inventario en Budget'],
-      ['Detailed Description','En explore Ternium mencionó que no se requeria stock de inventario para Budget por lo cual no quedo plasmado en BPD. Sin embargo en sesión de ejemplo de entendimiento indicaron que si se requeria y quedaron en definirlo. SAP envío propuesta el 9/10 y el 26/10 Ternium entregó definición y estamos a la espera del ejemplo .'],
+      ['Detailed Description','En explore Ternium mencionó que no se requeria stock de inventario para Budget por lo cual no quedo plasmado en BPD. Sin embargo en sesión de ejemplo de entendimiento indicaron que si se requeria y quedaron en definirlo. SAP envío propuesta el 9/10 y el ejemplo fue enviado el  9/11 y visto en sesiones del  10/11 y 12/11'],
       ['Client Owner','Andressa Predebon'],
       ['SAP Owner','Maria Rodriguez Javier Cornelatti Patricia Ramirez'],
       ['Created Date','2026-09-24 00:00:00']
@@ -2834,17 +2840,29 @@ const CARD_DATA = {
       ['Client Owner','Andressa Predebon'],
       ['SAP Owner','Juan Plazas'],
       ['Created Date','2026-10-30 00:00:00']
+    ] }, 'delta-DEL-BR-MM-96': { title: 'Delta DEL-BR-MM-96 — MM-PUR · 1 - Obligatorio', tableLabel: 'Compras Shreveport disparadas por Venta MX, deben aperturarse según Origen Mater', headers: ['Field','Value'], rows: [
+      ['Delta ID','DEL-BR-MM-96'],
+      ['SAP Module','MM-PUR'],
+      ['Priority','1 - Obligatorio'],
+      ['Status','Creado'],
+      ['Type','Enhacement'],
+      ['Macro Process','Gestión de materiales'],
+      ['Process','MM - Compras'],
+      ['Short Description','Compras Shreveport disparadas por Venta MX, deben aperturarse según Origen Material Cluster de Mexico'],
+      ['Detailed Description','Actualmente las compras de Shreveport en SAP se generan una vez realizada la venta en Mexico, donde se conoce el lote de venta. La automatización de esta compra deberá ajustarse para que el código de material esté aperturado según la Mill Origen, que se debe identificar por el material cluster asociado al lote de venta en Mexico (Confirmar segun PL-BR-AMI-MM-272 si el material estará creado o sera a demanda)'],
+      ['Client Owner','Andressa Predebon'],
+      ['SAP Owner','Jorge Ybarra'],
+      ['Created Date','2026-11-12 00:00:00']
     ] },
 
   // ── Pending PL table: per-module pending detail cards ─────────────────────
-    'pl-pending-mod-MM_IM': { title: 'Pending PLs — MM-IM (9 open)', tableLabel: 'Parking Lots pending resolution for module MM-IM', headers: ['PL ID','Module','Workstream','Short Desc','Full Description','Priority','Type','SAP Owner','Client Owner','Status'], rows: [
+    'pl-pending-mod-MM_IM': { title: 'Pending PLs — MM-IM (8 open)', tableLabel: 'Parking Lots pending resolution for module MM-IM', headers: ['PL ID','Module','Workstream','Short Desc','Full Description','Priority','Type','SAP Owner','Client Owner','Status'], rows: [
       ['PL-MM-045','MM-IM','040 - Contabilidad de Gastos Generales y Cálc','Cambio de característica del lote de Semielaborado o Terminado','Definir el tratamiento que hace NCA para la característica del lote de Terminado','6 - Impacta el Diseño interfaces','2-Definición para Configurar','Jorge Ybarra','Juan Pablo Echevarría','Pendiente Cliente'],
       ['PL-CO-101','MM-IM','020 - Maestro de materiales','Análisis de impacto por definición UMB y UMA','A partir de la definición tomada en el PL 015, evaluar internamente los impactos','4 - Otros','2-Definición para Configurar','Jorge Ybarra','Valentin Doldan','Pendiente Cliente'],
       ['PL-AR-MM-235','MM-IM','AR110 - Impacto en compras','Uso de org de compras para la generación de STOs entre plantas','Definidición de si es requerido una org de compras adicional para la creación de','2 - Impacta la Configuración','1-Definición del Negocio','Jorge Ybarra','Matias/ Valentin','Pendiente Cliente'],
       ['PL-BR-AMI-EO-236','MM-IM','WSBR010-Estructura Organizativa','Confirmación de los centros en alcance para cada paíse de la 3r fase','ar','3 - Impacto Organizacional','1-Definición del Negocio','Jorge Ybarra','Estados Unidos - Juan Carlos Carreón Colombia y CA - Andres Felipe Lopez Brasil - Igor Leandro da Silva Araújo LOPEZ Andres Felipe PROV','Pendiente Cliente'],
       ['PL-BR-AMI-MM-240','MM-IM','WSBR020-Maestro de Materiales','Impacto del costo de flete en el proceso de traslado de material entre plan','Revisar como se gestiona el costo del flete en tralsado y si este imapcta en el ','1 - Impacta el Diseño','1-Definición del Negocio','Jorge Ybarra','Estados Unidos - Juan Carlos Carreón Colombia y CA - Andres Felipe Lopez Brasil - Igor Leandro da Silva Araújo','Pendiente Cliente'],
       ['PL-BR-AMI-MM-241','MM-IM','WSBR020-Maestro de Materiales','Manejo de la estrategia para el uso de Material Cluster en cada país','Analisis interno sobre que paises usarán el MC (aquellos con NCA u otro sistema)','2 - Impacta la Configuración','1-Definición del Negocio','Jorge Ybarra','Estados Unidos - Juan Carlos Carreón Colombia y CA - Andres Felipe Lopez Brasil - Igor Leandro da Silva Araújo','Pendiente Cliente'],
-      ['PL-BR-AMI-MM-250','MM-IM','WSBR110-Impacto en compras y traslados','Verificar si los materiales ya cumplen con el control de precio y no sufren','Verificar que no se tendrá cambio en controles de precio en materiales','1 - Impacta el Diseño','1-Definición del Negocio','Jorge Ybarra','Brasil - Igor Leandro da Silva Araújo','Pendiente Cliente'],
       ['PL-BR-AMI-MM-251','MM-IM','WSBR110-Impacto en compras y traslados','Confirmar que Exitos este contemplado el ajuste de precios para todos los p','Confirmar que el ajuste de Exiros en precios, abarque a todos los paises, deltas','1 - Impacta el Diseño','1-Definición del Negocio','Jorge Ybarra','Andressa Predebon','Pendiente Cliente'],
       ['PL-BR-AMI-MM-259','MM-IM','WSBR110-Impacto en compras y traslados','Envio de meetin para revisar el proceso de traslados, maquila en EU','Lanzar una sesión especifica para revisar el proceso en EU sonre traslados y maq','1 - Impacta el Diseño','1-Definición del Negocio','Jorge Ybarra, Luis Fagua','Andressa Predebon','Pendiente Cliente']
     ] },
