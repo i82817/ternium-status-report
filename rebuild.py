@@ -11,6 +11,7 @@ BASE     = os.path.dirname(os.path.abspath(__file__))
 DELTA    = os.path.join(BASE, 'TERNIUM - Delta Consolidado.xlsx')
 PL_FILE  = os.path.join(BASE, 'TERNIUM - Parking Lots Consolidado.xlsx')
 MC_FILE  = os.path.join(BASE, 'Situación Actual Material Cluster.xlsx')
+SOW_FILE = os.path.join(BASE, 'Puntos SOW SAP v2.xlsx')
 OUT      = os.path.join(BASE, 'index.html')
 
 try:
@@ -185,6 +186,47 @@ for (_dt_str, _label, _phase), _dt in zip(_milestones, _milestone_dates):
           <td>{_phase}</td>
           <td><span class="tag {_tag_cls}">{_status_label}</span></td>
         </tr>\n'''
+
+# ── SOW SCOPE COMPARISON ──────────────────────────────────────────────────────
+wb_sow   = openpyxl.load_workbook(SOW_FILE, data_only=True)
+ws_sow   = wb_sow['SOW']
+sow_rows = [r for r in ws_sow.iter_rows(min_row=2, values_only=True) if r[0] and r[1]]
+
+ws_add   = wb_sow['Adicionales']
+add_rows = [r for r in ws_add.iter_rows(min_row=2, values_only=True) if r[0] and r[2]]
+
+# classification counts
+from collections import Counter as _Counter
+sow_cls  = _Counter(str(r[4] or '').strip() for r in sow_rows if r[4])
+sow_cumplido  = sow_cls.get('Cumplido', 0)
+sow_parcial   = sum(v for k, v in sow_cls.items() if 'Parcial' in k)
+sow_nocumplido = sum(v for k, v in sow_cls.items() if 'No cumplido' in k)
+sow_total     = len(sow_rows)
+
+def _cls_tag(cls):
+    c = str(cls or '').strip()
+    if 'No cumplido' in c: return 'tag-red', c
+    if 'Parcial' in c:     return 'tag-orange', c
+    if 'Cumplido' in c:    return 'tag-green', c
+    return 'tag-grey', c or '—'
+
+def js_sow_rows():
+    lines = []
+    for r in sow_rows:
+        tag_cls, label = _cls_tag(r[4])
+        lines.append(
+            "      ['" + s(r[0]) + "','" + s(r[1], 60) + "','" + s(r[2], 60) + "','"
+            + s(r[3], 80) + "','" + s(label) + "']"
+        )
+    return ',\n'.join(lines)
+
+def js_add_rows():
+    lines = []
+    for r in add_rows:
+        lines.append(
+            "      ['" + s(r[0]) + "','" + s(r[1]) + "','" + s(r[2], 80) + "','" + s(r[3]) + "']"
+        )
+    return ',\n'.join(lines)
 
 # ── MATERIAL CLUSTER ──────────────────────────────────────────────────────────
 wb_mc  = openpyxl.load_workbook(MC_FILE, data_only=True)
@@ -821,6 +863,26 @@ html = f'''<!DOCTYPE html>
       </div>
     </div>
 
+    <div class="ws-card" onclick="openModal('ws-sow')" style="grid-column:span 2">
+      <div class="ws-card-header" style="border-left:4px solid #BB0000;">
+        <span class="ws-module">SOW — Comparación SOW vs. Situación Real</span>
+        <span class="ws-badge tag-red">{sow_nocumplido} No cumplido</span>
+        <span class="ws-badge tag-orange" style="margin-left:4px">{sow_parcial} Parcial</span>
+        <span class="ws-badge tag-green" style="margin-left:4px">{sow_cumplido} Cumplido</span>
+      </div>
+      <div class="ws-card-body">
+        <div class="ws-stat-row"><span class="ws-stat-label">Total compromisos SOW</span><span class="ws-stat-value">{sow_total} ítems</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Adicionales fuera de alcance</span><span class="ws-stat-value">{len(add_rows)} items (B&amp;A · S/4 track)</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Track con mayor brecha</span><span class="ws-stat-value">B&amp;A — {sum(1 for r in sow_rows if str(r[0] or '')=='B&A' and 'No cumplido' in str(r[4] or ''))} No cumplido</span></div>
+        <div class="ws-mini-bar">
+          <div class="ws-mini-seg" style="background:var(--sap-red);flex:{sow_nocumplido}"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-orange);flex:{sow_parcial}"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:{max(sow_cumplido,1)}"></div>
+        </div>
+        <div class="kpi-hint" style="margin-top:10px">▸ Click to view full SOW comparison</div>
+      </div>
+    </div>
+
   </div>
 
   <div class="section-title"><span class="section-icon">▣</span> Delta / GAP Analysis</div>
@@ -931,7 +993,7 @@ html = f'''<!DOCTYPE html>
   <div class="modal-box" id="modal-box">
     <div class="modal-header">
       <span class="modal-header-title" id="modal-title">Details</span>
-      <button class="modal-close" onclick="closeModal()">&#10005;</button>
+      <button class="modal-close" id="modal-close-btn" onclick="closeModal()">&#10005;</button>
     </div>
     <div class="modal-body">
       <div class="modal-subtitle" id="modal-table-label">Related Items</div>
@@ -1078,6 +1140,22 @@ const CARD_DATA = {{
 {js_mc_rows()}
     ]
   }},
+  'ws-sow': {{
+    title: 'SOW — Comparación SOW vs. Situación Real ({sow_total} compromisos)',
+    tableLabel: 'Estado de cumplimiento de los compromisos del SOW · {sow_nocumplido} No cumplido · {sow_parcial} Parcial · {sow_cumplido} Cumplido',
+    headers: ['Track', 'SOW / Compromiso', 'Resultado Esperado', 'Situación Real', 'Clasificación'],
+    rows: [
+{js_sow_rows()}
+    ]
+  }},
+  'ws-sow-adicionales': {{
+    title: 'Adicionales fuera de alcance SOW — {len(add_rows)} ítems',
+    tableLabel: 'Temas adicionales realizados fuera del alcance del SOW original',
+    headers: ['ID', 'Track', 'Tema Adicional', 'Solución'],
+    rows: [
+{js_add_rows()}
+    ]
+  }},
 
   // ── bar-drill: Deltas by Status ───────────────────────────────────────────
   'bar-status-Creado': {{
@@ -1190,6 +1268,7 @@ const STATUS_COL = 6;
 function barDrillStatusCol(cardId) {{
   // returns the column index that holds Status for filter-pills, or -1 if no pills
   if (WS_CARDS.has(cardId)) return 6;              // PL rows: col 6 = Status
+  if (cardId === 'ws-sow') return 4;               // SOW rows: col 4 = Clasificación
   if (cardId.startsWith('bar-mod-')) return 4;      // delta rows: col 4 = Status
   if (cardId.startsWith('bar-type-')) return 3;     // delta rows: col 3 = Status
   if (cardId.startsWith('bar-plstat-')) return 6;   // PL rows: col 6 = Status
@@ -1207,12 +1286,24 @@ function openModal(cardId) {{
   currentRows = data.rows;
   activeFilter = 'all';
   // wider modal for detail views and pending-PL tables
-  const isDetail = cardId.startsWith('delta-') || cardId.startsWith('pl-pending-mod-');
-  document.getElementById('modal-box').style.maxWidth = isDetail ? '960px' : '780px';
+  const isDetail = cardId.startsWith('delta-') || cardId.startsWith('pl-pending-mod-') || cardId === 'ws-sow' || cardId === 'ws-sow-adicionales';
+  document.getElementById('modal-box').style.maxWidth = isDetail ? '1060px' : '780px';
   document.getElementById('modal-title').textContent = cardId.startsWith('delta-')
     ? data.title
     : data.title + ' (' + data.rows.length + ' items)';
   document.getElementById('modal-table-label').textContent = data.tableLabel;
+  // SOW card: inject "Ver Adicionales" button into header
+  const existingBtn = document.getElementById('modal-sow-extra-btn');
+  if (existingBtn) existingBtn.remove();
+  if (cardId === 'ws-sow') {{
+    const hdr = document.querySelector('.modal-header');
+    const btn = document.createElement('button');
+    btn.id = 'modal-sow-extra-btn';
+    btn.textContent = '+ Ver Adicionales ({len(add_rows)})';
+    btn.style.cssText = 'background:var(--sap-orange);color:white;border:none;border-radius:4px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-right:8px;';
+    btn.onclick = function() {{ openModal('ws-sow-adicionales'); }};
+    document.getElementById('modal-close-btn').before(btn);
+  }}
   const thead = document.getElementById('modal-thead');
   thead.innerHTML = '<tr>' + data.headers.map(h => '<th>' + h + '</th>').join('') + '</tr>';
   const filterBar = document.getElementById('modal-filter-bar');
@@ -1270,7 +1361,10 @@ function renderFilteredTable() {{
         const c = statusColor(st);
         const colspan = currentRows[0] ? currentRows[0].length : 7;
         html += '<tr><td colspan="' + colspan + '" style="background:' + c.bg + ';color:' + c.fg + ';font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;padding:6px 14px;">' + st + ' <span style="font-weight:400;opacity:0.8">(' + groups[st].length + ')</span></td></tr>';
-        groups[st].forEach(row => {{ html += '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>'; }});
+        groups[st].forEach(row => {{ html += '<tr>' + row.map((cell, i) => {{
+          if (currentCardId === 'ws-sow' && i === 4) return '<td>' + sowClsTag(cell) + '</td>';
+          return '<td>' + cell + '</td>';
+        }}).join('') + '</tr>'; }});
       }});
       tbody.innerHTML = html;
     }} else {{
@@ -1279,7 +1373,10 @@ function renderFilteredTable() {{
     if (countEl) countEl.textContent = currentRows.length + ' items';
   }} else {{
     const filtered = stCol >= 0 ? currentRows.filter(r => r[stCol] === activeFilter) : currentRows;
-    tbody.innerHTML = filtered.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('');
+    tbody.innerHTML = filtered.map(row => '<tr>' + row.map((cell, i) => {{
+      if (currentCardId === 'ws-sow' && i === 4) return '<td>' + sowClsTag(cell) + '</td>';
+      return '<td>' + cell + '</td>';
+    }}).join('') + '</tr>').join('');
     if (countEl) countEl.textContent = filtered.length + ' of ' + currentRows.length + ' items';
   }}
 }}
@@ -1289,7 +1386,18 @@ function statusColor(st) {{
   if (st === 'Pendiente Cliente') return {{bg:'#FCEAEA',fg:'#BB0000'}};
   if (st === 'Pendiente SAP') return {{bg:'#FEF3E2',fg:'#E76500'}};
   if (st === 'Aprobado') return {{bg:'#E8F3FF',fg:'#0070F2'}};
+  if (st.includes('No cumplido')) return {{bg:'#FCEAEA',fg:'#BB0000'}};
+  if (st === 'Parcial') return {{bg:'#FEF3E2',fg:'#E76500'}};
+  if (st === 'Cumplido') return {{bg:'#E6F4EE',fg:'#107E3E'}};
   return {{bg:'#F5F6F7',fg:'#6A6D70'}};
+}}
+
+function sowClsTag(val) {{
+  if (!val) return '—';
+  if (val.includes('No cumplido')) return '<span class="tag tag-red">' + val + '</span>';
+  if (val === 'Parcial') return '<span class="tag tag-orange">' + val + '</span>';
+  if (val === 'Cumplido') return '<span class="tag tag-green">' + val + '</span>';
+  return '<span class="tag tag-grey">' + val + '</span>';
 }}
 
 function setFilter(status) {{

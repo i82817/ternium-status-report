@@ -422,6 +422,26 @@
       </div>
     </div>
 
+    <div class="ws-card" onclick="openModal('ws-sow')" style="grid-column:span 2">
+      <div class="ws-card-header" style="border-left:4px solid #BB0000;">
+        <span class="ws-module">SOW — Comparación SOW vs. Situación Real</span>
+        <span class="ws-badge tag-red">12 No cumplido</span>
+        <span class="ws-badge tag-orange" style="margin-left:4px">9 Parcial</span>
+        <span class="ws-badge tag-green" style="margin-left:4px">0 Cumplido</span>
+      </div>
+      <div class="ws-card-body">
+        <div class="ws-stat-row"><span class="ws-stat-label">Total compromisos SOW</span><span class="ws-stat-value">21 ítems</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Adicionales fuera de alcance</span><span class="ws-stat-value">10 items (B&amp;A · S/4 track)</span></div>
+        <div class="ws-stat-row"><span class="ws-stat-label">Track con mayor brecha</span><span class="ws-stat-value">B&amp;A — 11 No cumplido</span></div>
+        <div class="ws-mini-bar">
+          <div class="ws-mini-seg" style="background:var(--sap-red);flex:12"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-orange);flex:9"></div>
+          <div class="ws-mini-seg" style="background:var(--sap-green);flex:1"></div>
+        </div>
+        <div class="kpi-hint" style="margin-top:10px">▸ Click to view full SOW comparison</div>
+      </div>
+    </div>
+
   </div>
 
   <div class="section-title"><span class="section-icon">▣</span> Delta / GAP Analysis</div>
@@ -791,7 +811,7 @@
   <div class="modal-box" id="modal-box">
     <div class="modal-header">
       <span class="modal-header-title" id="modal-title">Details</span>
-      <button class="modal-close" onclick="closeModal()">&#10005;</button>
+      <button class="modal-close" id="modal-close-btn" onclick="closeModal()">&#10005;</button>
     </div>
     <div class="modal-body">
       <div class="modal-subtitle" id="modal-table-label">Related Items</div>
@@ -1356,6 +1376,51 @@ const CARD_DATA = {
       ['Centro América / USA','Producto Vendido ≠ Producto Costeado&quot; y Estrategia de Venta','Excepción Centro América: Dado que Centro América no posee trazabilidad del material producido y vendido, no puede aplicar la solución Usiminas; se acordó validar no implementar costos de producción para esa región','',''],
       ['Centro América / USA','Codificación del Acero y Apertura por Proveedor de Origen','No se tiene  apertura la codificación por Proveedor de Origen (México, Brasil, Argentina, Terceros) e integrando las 10 características técnicas clave (Ruta, Producto, Forma, Capa, Esquema, Proveedor, Grado, Quality Level, GpoEspesor, GpoAncho','',''],
       ['BRASIL','Salidas por Ventas Masivas Desacopladas del Módulo SD','Make to Order (MTO): Se conserva como flujo estándar SAP SD únicamente para productos configurados a la medida de clientes específicos (ej. rollout Brasil)','','']
+    ]
+  },
+  'ws-sow': {
+    title: 'SOW — Comparación SOW vs. Situación Real (21 compromisos)',
+    tableLabel: 'Estado de cumplimiento de los compromisos del SOW · 12 No cumplido · 9 Parcial · 0 Cumplido',
+    headers: ['Track', 'SOW / Compromiso', 'Resultado Esperado', 'Situación Real', 'Clasificación'],
+    rows: [
+      ['Interfaces','Integraciones NCA (16 integraciones)','Flujo operativo y trazable de la interfaz NCA','Se entregaron 10/16 y de las 10 entregadas no cumplian con la definicion ni con ','No cumplido'],
+      ['S/4 HANA','Diseño integral Real/FIFO en S/4 HANA','Diseño listo para Realice (Template Global)','Varios GAPS con el estándar se levantaron durante la etapa de realize y principa','Parcial'],
+      ['Todos','Acompañamiento en Testing y prueba unitaria','Evidencia completa de pruebas unitarias + acompañamiento en ','Bajo acompañamiento en el diseño de pruebas y falta de metodologia. No se vio re','Parcial'],
+      ['S/4 HANA','Fiori - Adopción de SAP Fiori UX','Identificacion de catalogos/grupos y roles especificos del c','El análisis y la propuesta del diseño de launchpad desde el punto de vista funci','Parcial'],
+      ['S/4 HANA','Fiori - Implementacion de Fiori','Activacion técnica y diseño de launchpad de hasta 100 aplica','En la propuesta se incluyen 31 aplicaciones Fiori y 34 webgui','Parcial'],
+      ['S/4 HANA','Governance y Gestión de Proyecto','Gestión Efectiva del frente SAP, planificación e identificac','El plan se tuvo que reestructurar por la baja identificacion de riesgos y entend','Parcial'],
+      ['B&amp;A','Pólizas Flex','Implementación de la póliza necesaria para llevar el libro M','Se contempla únicamente una póliza similar a la que se tiene en el sistema Flex ','Parcial'],
+      ['B&amp;A','Diseño funcional B&amp;A','Ternium expone el proceso actual de costeo y SAP realiza el ','No se asignó equipo funcional al Explore, Ternium fue responsable de definir el ','No cumplido'],
+      ['B&amp;A','Conocimiento SAP CO-PC en Explore B&amp;A','SAP aporta conocimiento experto del proceso de costeo en su ','No se asignó equipo con conocimiento del módulo estándar de SAP CO-PC al Explore','No cumplido'],
+      ['B&amp;A','Movimientos S/4Hana para Flex','Relevamiento de los movimientos de producción a utilizar en ','Ternium tomó el relevamiento de los mismos, ya que SAP mencionó esperar que vini','No cumplido'],
+      ['B&amp;A','Construcción tabla cascadeo Flex','Construcción de las vistas en capa Silver para consumo de la','Ternium construyó las vistas en Datasphere para que SAP las utilice.','No cumplido'],
+      ['B&amp;A','Relevamiento cascadeo Flex','Relevamiento de cómo se integran los movimientos de producci','Estaba previsto que SAP lo realizara, independientemente de la fuente de los mov','No cumplido'],
+      ['B&amp;A','Diseño rentabilidad','Relevamiento y documentación del análisis de rentabilidad','SAP entregó un documento incompleto y que no corresponde con lo expuesto en los ','Parcial'],
+      ['B&amp;A','Construcción análisis de rentabilidad','Generación de análisis en SAP BTP de la rentabilidad, integr','Ternium lo tomó.','No cumplido'],
+      ['B&amp;A','Ponderación estándares por cluster','Entrega de los estándares por las fuentes actuales (SGL) e i','Ternium desarrolló un nuevo sistema intermedio para entregar la información calc','No cumplido'],
+      ['B&amp;A','Lectura PCI','Integración del Plan Comercial Industrial entregado por Supp','Ternium realiza la lectura del PCI y entrega a SAP una tabla de cascadeo Budget ','No cumplido'],
+      ['B&amp;A','Lectura del Real de S/4Hana y transformación a Precio STD','Uso de tablas estándar de S/4 HANA y transformaciones en cap','SAP no lo realizó de forma estándar, sino que leyó la información de programa Z ','No cumplido'],
+      ['B&amp;A','Modelos de datos consolidados (ej.: R100)','Uso de las herramientas analíticas de BTP para disponibiliza','SAP no los realiza, quedan a cargo de Ternium.','No cumplido'],
+      ['B&amp;A','Validaciones carga Excel SGR','Mantener la funcionalidad del proceso de presupuestación act','SAP no los realiza en BTP, los realiza parcialmente en Excel como Workaround.','Parcial'],
+      ['B&amp;A','Diseño UX BTP','Uso de experiencia de usuario moderna de SAP BTP','SAP presentó propuesta básica con links de acceso en BTP únicamente.','Parcial'],
+      ['B&amp;A','Uso de reportería estándar','Aprovechar reportes estándar de SAP para analizar temas comu','No se activaron reportes estándar, SAP tomó la construcción de 6 reportes y los ','No cumplido']
+    ]
+  },
+  'ws-sow-adicionales': {
+    title: 'Adicionales fuera de alcance SOW — 10 ítems',
+    tableLabel: 'Temas adicionales realizados fuera del alcance del SOW original',
+    headers: ['ID', 'Track', 'Tema Adicional', 'Solución'],
+    rows: [
+      ['1','B&amp;A','Cambio estructura de Calculos de Real Proyectado ( calculo promedio y ultimo per','DS-SAC'],
+      ['2','B&amp;A','Carga de informacion y presupuestacion a todo nivel de detalle ( en BPD habian q','DS-SAC'],
+      ['3','B&amp;A','Manejo de carga comentarios por archivo plano ( no estaba en alcance), proceso d','DS-SAC'],
+      ['4','B&amp;A','Inclusion de logicas 11 millones para valorizacion ( no existe en BPD)','DS-SAC'],
+      ['5','B&amp;A','Excel de apoyo con reglas de validacion (no esta en alcance , se hizo como apoyo','DS-SAC'],
+      ['6','B&amp;A','Creación modelo Plan Comercial Industrial (PCI)','DS-SAC'],
+      ['7','B&amp;A','Creción de modelo Parámetros de Precios (Materiales 11 millones)','DS-SAC'],
+      ['8','B&amp;A','Creación modelo Tabla de Excepciones (Derivación Material-Cuenta)','DS-SAC'],
+      ['9','B&amp;A','Creación reglas de validación en plantillas Excel','DS-SAC'],
+      ['10','','Material Cluster , análisis y reuniones : 24 horas de reuniones, 28 horas de eje','']
     ]
   },
 
@@ -2907,6 +2972,7 @@ const STATUS_COL = 6;
 function barDrillStatusCol(cardId) {
   // returns the column index that holds Status for filter-pills, or -1 if no pills
   if (WS_CARDS.has(cardId)) return 6;              // PL rows: col 6 = Status
+  if (cardId === 'ws-sow') return 4;               // SOW rows: col 4 = Clasificación
   if (cardId.startsWith('bar-mod-')) return 4;      // delta rows: col 4 = Status
   if (cardId.startsWith('bar-type-')) return 3;     // delta rows: col 3 = Status
   if (cardId.startsWith('bar-plstat-')) return 6;   // PL rows: col 6 = Status
@@ -2924,12 +2990,24 @@ function openModal(cardId) {
   currentRows = data.rows;
   activeFilter = 'all';
   // wider modal for detail views and pending-PL tables
-  const isDetail = cardId.startsWith('delta-') || cardId.startsWith('pl-pending-mod-');
-  document.getElementById('modal-box').style.maxWidth = isDetail ? '960px' : '780px';
+  const isDetail = cardId.startsWith('delta-') || cardId.startsWith('pl-pending-mod-') || cardId === 'ws-sow' || cardId === 'ws-sow-adicionales';
+  document.getElementById('modal-box').style.maxWidth = isDetail ? '1060px' : '780px';
   document.getElementById('modal-title').textContent = cardId.startsWith('delta-')
     ? data.title
     : data.title + ' (' + data.rows.length + ' items)';
   document.getElementById('modal-table-label').textContent = data.tableLabel;
+  // SOW card: inject "Ver Adicionales" button into header
+  const existingBtn = document.getElementById('modal-sow-extra-btn');
+  if (existingBtn) existingBtn.remove();
+  if (cardId === 'ws-sow') {
+    const hdr = document.querySelector('.modal-header');
+    const btn = document.createElement('button');
+    btn.id = 'modal-sow-extra-btn';
+    btn.textContent = '+ Ver Adicionales (10)';
+    btn.style.cssText = 'background:var(--sap-orange);color:white;border:none;border-radius:4px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;margin-right:8px;';
+    btn.onclick = function() { openModal('ws-sow-adicionales'); };
+    document.getElementById('modal-close-btn').before(btn);
+  }
   const thead = document.getElementById('modal-thead');
   thead.innerHTML = '<tr>' + data.headers.map(h => '<th>' + h + '</th>').join('') + '</tr>';
   const filterBar = document.getElementById('modal-filter-bar');
@@ -2987,7 +3065,10 @@ function renderFilteredTable() {
         const c = statusColor(st);
         const colspan = currentRows[0] ? currentRows[0].length : 7;
         html += '<tr><td colspan="' + colspan + '" style="background:' + c.bg + ';color:' + c.fg + ';font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;padding:6px 14px;">' + st + ' <span style="font-weight:400;opacity:0.8">(' + groups[st].length + ')</span></td></tr>';
-        groups[st].forEach(row => { html += '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>'; });
+        groups[st].forEach(row => { html += '<tr>' + row.map((cell, i) => {
+          if (currentCardId === 'ws-sow' && i === 4) return '<td>' + sowClsTag(cell) + '</td>';
+          return '<td>' + cell + '</td>';
+        }).join('') + '</tr>'; });
       });
       tbody.innerHTML = html;
     } else {
@@ -2996,7 +3077,10 @@ function renderFilteredTable() {
     if (countEl) countEl.textContent = currentRows.length + ' items';
   } else {
     const filtered = stCol >= 0 ? currentRows.filter(r => r[stCol] === activeFilter) : currentRows;
-    tbody.innerHTML = filtered.map(row => '<tr>' + row.map(cell => '<td>' + cell + '</td>').join('') + '</tr>').join('');
+    tbody.innerHTML = filtered.map(row => '<tr>' + row.map((cell, i) => {
+      if (currentCardId === 'ws-sow' && i === 4) return '<td>' + sowClsTag(cell) + '</td>';
+      return '<td>' + cell + '</td>';
+    }).join('') + '</tr>').join('');
     if (countEl) countEl.textContent = filtered.length + ' of ' + currentRows.length + ' items';
   }
 }
@@ -3006,7 +3090,18 @@ function statusColor(st) {
   if (st === 'Pendiente Cliente') return {bg:'#FCEAEA',fg:'#BB0000'};
   if (st === 'Pendiente SAP') return {bg:'#FEF3E2',fg:'#E76500'};
   if (st === 'Aprobado') return {bg:'#E8F3FF',fg:'#0070F2'};
+  if (st.includes('No cumplido')) return {bg:'#FCEAEA',fg:'#BB0000'};
+  if (st === 'Parcial') return {bg:'#FEF3E2',fg:'#E76500'};
+  if (st === 'Cumplido') return {bg:'#E6F4EE',fg:'#107E3E'};
   return {bg:'#F5F6F7',fg:'#6A6D70'};
+}
+
+function sowClsTag(val) {
+  if (!val) return '—';
+  if (val.includes('No cumplido')) return '<span class="tag tag-red">' + val + '</span>';
+  if (val === 'Parcial') return '<span class="tag tag-orange">' + val + '</span>';
+  if (val === 'Cumplido') return '<span class="tag tag-green">' + val + '</span>';
+  return '<span class="tag tag-grey">' + val + '</span>';
 }
 
 function setFilter(status) {
