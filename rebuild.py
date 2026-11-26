@@ -166,12 +166,13 @@ for _name, _s, _e, _desc in _phases:
     _phase_cls = 'done' if _st == 'done' else ('active' if _st == 'active' else 'pending')
     _num = _phases.index((_name, _s, _e, _desc)) + 1
     _date_str = f'{_s.strftime("%-d %b %Y")} → {_e.strftime("%-d %b %Y")}'
-    _phase_html_parts.append(f'''    <div class="phase {_phase_cls}">
+    _phase_html_parts.append(f'''    <div class="phase {_phase_cls}" onclick="openModal(\'phase-{_num}\')" style="cursor:pointer" title="Click for phase {_num} details">
       <div class="phase-num">{_num}</div><div class="phase-name">{_name}</div>
       <div class="phase-desc">{_desc}</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">{_date_str}</div>
       <span class="phase-status-pill {_pill_cls}">{_pill}</span>
       <div class="phase-progress"><div class="phase-pct">{_pct}%</div><div class="progress-bar-bg"><div class="progress-bar-fill {_bar_cls}" style="width:{_pct}%"></div></div></div>
+      <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>''')
 phases_html = '\n'.join(_phase_html_parts)
 
@@ -520,7 +521,142 @@ for _m, _v in sorted(pending_by_mod.items(), key=lambda x: -(x[1]['client']+x[1]
     )
 _pending_mod_cards_js = ',\n'.join(_pmc_parts)
 
-# ── HTML template ─────────────────────────────────────────────────────────────
+# ── SOW-ESCOPE section: SCOPE SOW + REFERENCIA SOW lookup (not in xlsx) ───────
+_SOW_SCOPE_META = {
+    'Integraciones NCA (16 integraciones)':          ('Fuera de Scope',    'SOW p.22: interfaces con sistemas externos fuera de alcance'),
+    'Diseño integral Real/FIFO en S/4 HANA':         ('Parcial en Scope',  'BEJ FIFO = solo Explore; SOW p.23: realización FIFO fuera de alcance'),
+    'Acompañamiento en Testing y prueba unitaria':    ('Parcial en Scope',  'SOW p.9: plan/diseño/ejecución de pruebas es responsabilidad de Ternium'),
+    'Fiori - Adopción de SAP Fiori UX':              ('Parcial en Scope',  'SOW p.22: procesos en SAP GUI, no Fiori; activación técnica sí en scope'),
+    'Fiori - Implementacion de Fiori':               ('En Scope',          'Activación técnica de apps Fiori estándar incluida en alcance funcional'),
+    'Governance y Gestión de Proyecto':              ('En Scope',          'PM SAP en equipo (Tabla 4); estructura de control definida en Sección 3'),
+    'Pólizas Flex':                                  ('Fuera de Scope',    'SOW p.22: integración con Flex (sistema externo) fuera de alcance'),
+    'Diseño funcional B&A':                          ('Parcial en Scope',  'Workshop A para diseño en scope; especificaciones funcionales no (SOW p.22)'),
+    'Conocimiento SAP CO-PC en Explore B&A':         ('Parcial en Scope',  'Consultor CO en equipo SAP (Tabla 4); track B&A es técnico BTP/SAC'),
+    'Movimientos S/4Hana para Flex':                 ('Fuera de Scope',    'Integración con Flex/SGL (sistemas externos) fuera de alcance SOW'),
+    'Construcción tabla cascadeo Flex':              ('Fuera de Scope',    'Integración/cascadeo con Flex (sistema externo) fuera de alcance SOW'),
+    'Relevamiento cascadeo Flex':                    ('Fuera de Scope',    'Relevamiento cascadeo Flex no mencionado en SOW; sistema externo'),
+    'Diseño rentabilidad':                           ('Parcial en Scope',  'Workshop Rentabilidad en scope; alcance del diseño según SOW'),
+    'Construcción análisis de rentabilidad':         ('Parcial en Scope',  'Rentabilidad BTP en scope; Ternium amplió el alcance durante el proyecto'),
+    'Ponderación estándares por cluster':            ('Fuera de Scope',    "Concepto 'cluster' y SGL no mencionados en SOW; SOW p.23 excluye lo que Ternium hace"),
+    'Lectura PCI':                                   ('Fuera de Scope',    'PCI (Plan Comercial Industrial) no mencionado en SOW; sistema externo'),
+    'Lectura del Real de S/4Hana y transformación a Precio STD':
+                                                     ('En Scope',          '33Q Actual Costing + BEQ Standard Cost en scope; tablas estándar S/4 → BTP'),
+    'Modelos de datos consolidados (ej.: R100)':     ('Fuera de Scope',    'SOW p.22: solo reportes estándar SAP GUI; nuevos modelos fuera de scope'),
+    'Validaciones carga Excel SGR':                  ('Fuera de Scope',    'Validaciones Excel SGR no mencionadas en SOW; workaround fuera de alcance'),
+    'Diseño UX BTP':                                 ('Fuera de Scope',    'WorkZone/UX BTP no en scope; mencionado solo como evaluación futura'),
+    'Uso de reportería estándar':                    ('En Scope',          'SOW p.22 reportes estándar SAP GUI disponibles y en alcance; B&A requiere construcción adicional'),
+}
+
+_TRACK_COLORS = {
+    'Interfaces': 'var(--sap-orange)',
+    'S/4 HANA':   'var(--sap-blue)',
+    'Todos':      'var(--sap-grey)',
+    'B&A':        'var(--sap-gold)',
+}
+
+def _scope_tag(scope):
+    if scope == 'En Scope':       return 'tag-green'
+    if scope == 'Parcial en Scope': return 'tag-blue'
+    return 'tag-grey'
+
+_sow_escope_rows = ''
+for _r in sow_rows:
+    _track  = str(_r[0] or '').strip()
+    _comp   = str(_r[1] or '').strip()
+    _res    = str(_r[2] or '').strip()
+    _sit    = str(_r[3] or '').strip()
+    _cls_raw = str(_r[4] or '').strip()
+    _row_tag, _row_label = _cls_tag(_cls_raw)
+    _scope_val, _ref_val = _SOW_SCOPE_META.get(_comp, ('—', '—'))
+    _tcol = _TRACK_COLORS.get(_track, 'var(--sap-dark)')
+    _sow_escope_rows += (
+        f'          <tr>'
+        f'<td><span style="color:{_tcol};font-weight:700;font-size:12px">{s(_track)}</span></td>'
+        f'<td style="font-size:12px">{s(_comp)}</td>'
+        f'<td style="font-size:12px">{s(_res)}</td>'
+        f'<td style="font-size:12px">{s(_sit)}</td>'
+        f'<td><span class="tag {_row_tag}">{s(_row_label)}</span></td>'
+        f'<td><span class="tag {_scope_tag(_scope_val)}">{s(_scope_val)}</span></td>'
+        f'<td style="font-size:11px;color:var(--sap-grey)">{s(_ref_val)}</td>'
+        f'</tr>\n'
+    )
+
+
+_PHASE_DETAILS = [
+    # (num, name, deliverables: [(activity, description, date_str)])
+    (1, 'Preparación', [
+        ('Kickoff del proyecto',                 'Inicio oficial FIN_CO_COGM — presentación de equipos SAP y Ternium, validación del alcance BR · CO · GT · US',       '12 Oct 2026'),
+        ('Plan de gestión del proyecto',         'Documento con objetivos, metodología SAP Activate, cronograma y estructura de gobierno del proyecto',                  'Oct 2026'),
+        ('Acceso y landscape SAP',               'Configuración de acceso a DEV / QAS / PRD para todos los workstreams (PP, B&A, MM-IM, CO, MM-PUR, SD)',              'Oct 2026'),
+        ('Estándares del proyecto acordados',    'Convenciones de nomenclatura, documentación, control de cambios y escalación formal',                                  '23 Oct 2026'),
+        ('Logística de talleres Fit-to-Standard','Programación de sesiones BA001–BA110 — calendarios confirmados por todos los países y workstreams',                   'Oct 2026'),
+        ('Estructura de gobernanza',             'Comité de dirección, roles y responsabilidades, cadencia de reuniones (semanal de avance y riesgos)',                  'Oct 2026'),
+        ('Quality Gate 1 — Preparación OK',      'Revisión formal de completitud de la fase: accesos listos, equipo asignado, plan de proyecto publicado',              '23 Oct 2026'),
+    ]),
+    (2, 'Exploración', [
+        ('Talleres Fit-to-Standard',             'Sesiones BA001–BA110 — todos los workstreams · BR/CO/GT/US · ajustes al template global documentados',                'Oct–Nov 2026'),
+        ('Business Process Documents (BPDs)',    'Documentación del proceso futuro por workstream: PP, B&amp;A, MM-IM, CO, MM-PUR, SD — aprobados por Ternium',         'Nov 2026'),
+        ('Backlog WRICEF documentado',           '108 deltas identificados: 44 Enhancements · 41 Interfaces · 9 Nueva Configuración · 6 Reportes · 5 Migraciones',     'Nov 2026'),
+        ('Parking Lots gestionados',             '271 PLs registrados · 231 cerrados (85.2%) · 27 pendientes · 22 PLs esperando respuesta cliente',                     'Nov 2026'),
+        ('Cierre de deltas de Exploración',      '81 deltas abiertos (Creado) · 19 cerrados (Cerrado) · 22 obligatorios (Prioridad 1) identificados como GoLive blockers','Nov 2026'),
+        ('Aprobación del diseño de solución',    'Quality Gate 2 — diseño end-to-end aprobado por cliente y SAP para entrada a Realización',                            '20 Nov 2026'),
+    ]),
+    (3, 'Realización', [
+        ('Configuración del sistema',            'Parametrización en DEV según BPDs — PP, B&amp;A, MM-IM, CO, MM-PUR, SD para los 4 países',                           'Nov 2026–Ene 2027'),
+        ('Construcción Interfaces (41 items)',   '41 interfaces en desarrollo: NCA, SGL, Flex, NCA Granel, PCI — según prioridad P1 → P2',                              'Nov 2026–Feb 2027'),
+        ('Construcción Enhancements (44 items)', '44 enhancements: B&amp;A/BTP, CO cálculo de costo, PP órdenes producción, SD — diseño y desarrollo',                 'Nov 2026–Feb 2027'),
+        ('Pruebas unitarias por workstream',     'Validación unitaria de cada objeto WRICEF antes del ciclo integral',                                                   'Dic 2026'),
+        ('Configuración y pruebas unitarias OK', 'Milestone — cierre de la configuración base y evidencia de pruebas unitarias completas',                              '23 Dic 2026'),
+        ('Ciclo 1 de Pruebas Integrales',        'Primer ciclo de integración end-to-end — identificación de defectos y corrección',                                    'Ene 2027'),
+        ('Ciclo 2 de Pruebas Integrales',        'Segundo ciclo con defectos del Ciclo 1 corregidos — validación de flujos críticos de costeo y producción',            'Feb 2027'),
+        ('User Acceptance Testing (UAT)',        'Pruebas de aceptación del usuario final — sign-off formal del cliente por workstream y país',                         'Feb–Mar 2027'),
+        ('Preparación de datos de migración',    'Estrategia, mapping y preparación de datos para cutover — saldos iniciales, materiales, órdenes',                     'Feb 2027'),
+        ('Quality Gate 3 (QG3) — Aprobación UAT','Revisión formal pre-Despliegue: UAT aprobado, defectos críticos cerrados, cutover plan listo',                       '5 Mar 2027'),
+    ]),
+    (4, 'Despliegue', [
+        ('Capacitación de usuarios finales',     'Entrenamiento presencial y virtual para usuarios clave en BR · CO · GT · US — PP, B&amp;A, MM-IM, CO, MM-PUR, SD',  'Mar 2027'),
+        ('Dry Run Cutover #1',                   'Primera simulación completa del plan de corte técnico — validación de tiempos y dependencias',                         'Mar 2027'),
+        ('Dry Run Cutover #2',                   'Segunda simulación con refinamiento de tiempos — validación final del plan de cutover',                                'Mar 2027'),
+        ('Go-No-Go — Revisión de preparación',   'Decisión formal de aprobación Go-Live: semáforos verde en todos los frentes · stakeholders alineados',                '24 Mar 2027'),
+        ('Cutover final — corte técnico',        'Ejecución del corte y migración de saldos iniciales en PRD — ventana de cutover planificada',                         'Abr 2027'),
+        ('GO-LIVE FIN_CO_COGM',                 'Sistema SAP activo en producción para BR · CO · GT · US — validación de transacciones críticas',                      '2 Abr 2027'),
+        ('Validación post Go-Live',              'Verificación de flujos críticos en producción: órdenes de producción, costeo, reportes financieros',                  'Abr 2027'),
+    ]),
+    (5, 'Operación', [
+        ('Hypercare intensivo',                  'Soporte SAP en sitio e intensivo las primeras semanas — equipo de proyecto disponible en producción',                  'Abr 2027'),
+        ('Resolución de incidencias',            'Gestión y resolución de problemas encontrados en producción — defectos críticos en máxima prioridad',                 'Abr–May 2027'),
+        ('Primer cierre de período contable',    'Primer cierre mensual en SAP — validación completa del proceso de costeo, finanzas y reportes B&amp;A',               'May 2027'),
+        ('Transición a soporte regular (AMS)',   'Handover formal al equipo de Application Management Services — documentación de operación entregada',                  'May 2027'),
+        ('Lecciones aprendidas y documentación', 'Sesión formal de lecciones aprendidas, documentación del sistema actualizada, manual de operación',                   'May 2027'),
+        ('Cierre formal del proyecto',           'Aprobación del cliente, acta de cierre del proyecto, transición completa al equipo de soporte',                       '10 May 2027'),
+    ]),
+]
+
+def _phase_status_label(num):
+    for _n, _s, _e, _desc in _phases:
+        if _phases.index((_n, _s, _e, _desc)) + 1 == num:
+            st = _phase_status(_s, _e)
+            if st == 'done':    return 'tag-green', '✓ Done'
+            if st == 'active':  return 'tag-orange', '⚡ In Progress'
+            return 'tag-grey', 'Planned'
+    return 'tag-grey', 'Planned'
+
+_phases_card_parts = []
+for _pnum, _pname, _deliverables in _PHASE_DETAILS:
+    _drows = []
+    for _act, _desc, _dstr in _deliverables:
+        _tcls, _tlabel = _phase_status_label(_pnum)
+        _drows.append(f"      ['{_act}','{_desc}','{_dstr}','{_tlabel}']")
+    _phases_card_parts.append(
+        f"  'phase-{_pnum}': {{"
+        f" title: 'Fase {_pnum} — {_pname} · Entregables clave',"
+        f" tableLabel: 'Actividades y entregables de la fase {_pname} · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02',"
+        f" headers: ['Actividad / Entregable','Descripción','Fecha','Estado'],"
+        f" rows: [\n{chr(10).join(_drows)}\n    ] }}"
+    )
+_phases_card_data_js = ',\n'.join(_phases_card_parts)
+
+
 html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -982,6 +1118,36 @@ html = f'''<!DOCTYPE html>
     </div>
   </div>
 
+  <div class="section-title" style="margin-top:32px"><span class="section-icon">◆</span> SoW-Escope — Comparación SOW vs. Situación Real</div>
+  <div style="font-size:12px;color:var(--sap-grey);margin:-8px 0 14px">Compromisos SAP vs. Resultado Real · Fuente: <strong>Puntos SOW SAP v2</strong> vs. <strong>SOW_PoC_Ternium</strong></div>
+  <div class="table-card">
+    <div class="table-header">
+      <span class="table-title">Análisis de cumplimiento de compromisos SOW · {sow_total} ítems</span>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="tag tag-red">{sow_nocumplido} No cumplido</span>
+        <span class="tag tag-orange">{sow_parcial} Parcial</span>
+        <span class="tag tag-green">{sow_cumplido} Cumplido</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th style="min-width:80px">TRACK</th>
+            <th style="min-width:160px">SOW / COMPROMISO</th>
+            <th style="min-width:180px">RESULTADO ESPERADO</th>
+            <th style="min-width:220px">SITUACIÓN REAL</th>
+            <th style="min-width:100px">CLASIFICACIÓN</th>
+            <th style="min-width:110px">SCOPE SOW</th>
+            <th style="min-width:190px">REFERENCIA SOW</th>
+          </tr>
+        </thead>
+        <tbody>
+{_sow_escope_rows}        </tbody>
+      </table>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -1020,6 +1186,7 @@ html = f'''<!DOCTYPE html>
 
 <script>
 const CARD_DATA = {{
+{_phases_card_data_js},
   'total-deltas': {{
     title: 'Total Deltas / GAPs — {total_d} Items',
     tableLabel: 'All Deltas by Module',
