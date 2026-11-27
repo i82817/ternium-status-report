@@ -171,6 +171,62 @@ def _read_mpp_phase_pcts():
 
 _mpp_pcts = _read_mpp_phase_pcts()
 
+def _clean_task_name(raw):
+    # .mpp task names are null-terminated; metadata follows after first \x00
+    null_idx = raw.find('\x00')
+    if null_idx >= 0:
+        raw = raw[:null_idx]
+    # Belt-and-suspenders: also stop at first CJK char
+    s2 = ''
+    for c in raw:
+        if ord(c) >= 0x2E80:
+            break
+        s2 += c
+    return s2.strip()
+
+_PHASE_TASK_RANGES  = {1: (1, 9), 2: (10, 37), 3: (38, 114), 4: (115, 129), 5: (130, 135)}
+_PHASE_HEADER_TASKS = {1: 1, 2: 10, 3: 38, 4: 115, 5: 130}
+
+def _extract_mpp_incomplete():
+    result = {ph: [] for ph in range(1, 6)}
+    try:
+        import struct as _st
+        import olefile as _ol
+        _o2 = _ol.OleFileIO('Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp')
+        _fd2 = _o2.openstream(['   114', 'TBkndTask', 'FixedData']).read()
+        _vd2 = _o2.openstream(['   114', 'TBkndTask', 'Var2Data']).read()
+        _vm2 = _o2.openstream(['   114', 'TBkndTask', 'VarMeta']).read()
+        HDR = 24; ESZ = 12; NAME_FLD = 188743694; RSZ = 202; PCT_O = 140
+        tasks2 = {}
+        for i in range((len(_vm2) - HDR) // ESZ):
+            off = HDR + i * ESZ
+            tnum, voff, fid = _st.unpack_from('<3I', _vm2, off)
+            if fid != NAME_FLD or voff + 4 > len(_vd2):
+                continue
+            slen = _st.unpack_from('<I', _vd2, voff)[0]
+            if slen > 400 or voff + 4 + slen * 2 > len(_vd2):
+                continue
+            raw = _vd2[voff+4:voff+4+slen*2].decode('utf-16-le', errors='replace')
+            nm = _clean_task_name(raw)
+            if not nm:
+                continue
+            fo = tnum * RSZ + PCT_O
+            p2 = _st.unpack_from('<H', _fd2, fo)[0] if fo + 2 <= len(_fd2) else 0
+            tasks2[tnum] = (nm, min(p2, 100))
+        for ph, (t_start, t_end) in _PHASE_TASK_RANGES.items():
+            hdr_t = _PHASE_HEADER_TASKS[ph]
+            for tn in range(t_start, t_end + 1):
+                if tn == hdr_t or tn not in tasks2:
+                    continue
+                nm, p2 = tasks2[tn]
+                if p2 < 100:
+                    result[ph].append((nm, p2))
+    except Exception:
+        pass
+    return result
+
+_mpp_incomplete = _extract_mpp_incomplete()
+
 _phase_html_parts = []
 for _name, _s, _e, _desc in _phases:
     _st  = _phase_status(_s, _e)
@@ -661,16 +717,29 @@ def _phase_status_label(num):
 
 _phases_card_parts = []
 for _pnum, _pname, _deliverables in _PHASE_DETAILS:
-    _drows = []
-    for _act, _desc, _dstr in _deliverables:
-        _tcls, _tlabel = _phase_status_label(_pnum)
-        _drows.append(f"      ['{_act}','{_desc}','{_dstr}','{_tlabel}']")
+    _incomplete = _mpp_incomplete.get(_pnum, [])
+    _end_date   = _phases[_pnum - 1][2]
+    _phase_past = _today > _end_date
+    if not _incomplete:
+        _drows = ["      ['✓ Todas las tareas al 100%  ·  Fase completada','','✓ Completada']"]
+    else:
+        _drows = []
+        for _task_name, _task_pct in _incomplete:
+            if _phase_past and _task_pct < 100:
+                _st_lbl = '⚠ Atrasada'
+            elif _task_pct > 0:
+                _st_lbl = '⚡ En Progreso'
+            else:
+                _st_lbl = 'Pendiente'
+            _drows.append(f"      ['{s(_task_name)}','{_task_pct}%','{_st_lbl}']")
     _rows_js = ',\n'.join(_drows)
+    _n_inc = len(_incomplete)
+    _inc_label = 'Sin tareas incompletas' if _n_inc == 0 else f'{_n_inc} tarea{"s" if _n_inc > 1 else ""} incompleta{"s" if _n_inc > 1 else ""}'
     _phases_card_parts.append(
         f"  'phase-{_pnum}': {{"
-        f" title: 'Fase {_pnum} — {_pname} · Entregables clave',"
-        f" tableLabel: 'Actividades y entregables de la fase {_pname} · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02',"
-        f" headers: ['Actividad / Entregable','Descripción','Fecha','Estado'],"
+        f" title: 'Fase {_pnum} — {_pname} · {_inc_label}',"
+        f" tableLabel: 'Tareas con % Completado &lt; 100% · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp',"
+        f" headers: ['Tarea / Actividad','% Completado','Estado'],"
         f" rows: [\n{_rows_js}\n    ] }}"
     )
 _phases_card_data_js = ',\n'.join(_phases_card_parts)

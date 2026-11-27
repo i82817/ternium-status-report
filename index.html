@@ -903,51 +903,76 @@
 
 <script>
 const CARD_DATA = {
-  'phase-1': { title: 'Fase 1 — Preparación · Entregables clave', tableLabel: 'Actividades y entregables de la fase Preparación · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02', headers: ['Actividad / Entregable','Descripción','Fecha','Estado'], rows: [
-      ['Kickoff del proyecto','Inicio oficial FIN_CO_COGM — presentación de equipos SAP y Ternium, validación del alcance BR · CO · GT · US','12 Oct 2026','✓ Done'],
-      ['Plan de gestión del proyecto','Documento con objetivos, metodología SAP Activate, cronograma y estructura de gobierno del proyecto','Oct 2026','✓ Done'],
-      ['Acceso y landscape SAP','Configuración de acceso a DEV / QAS / PRD para todos los workstreams (PP, B&A, MM-IM, CO, MM-PUR, SD)','Oct 2026','✓ Done'],
-      ['Estándares del proyecto acordados','Convenciones de nomenclatura, documentación, control de cambios y escalación formal','23 Oct 2026','✓ Done'],
-      ['Logística de talleres Fit-to-Standard','Programación de sesiones BA001–BA110 — calendarios confirmados por todos los países y workstreams','Oct 2026','✓ Done'],
-      ['Estructura de gobernanza','Comité de dirección, roles y responsabilidades, cadencia de reuniones (semanal de avance y riesgos)','Oct 2026','✓ Done'],
-      ['Quality Gate 1 — Preparación OK','Revisión formal de completitud de la fase: accesos listos, equipo asignado, plan de proyecto publicado','23 Oct 2026','✓ Done']
+  'phase-1': { title: 'Fase 1 — Preparación · Sin tareas incompletas', tableLabel: 'Tareas con % Completado &lt; 100% · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp', headers: ['Tarea / Actividad','% Completado','Estado'], rows: [
+      ['✓ Todas las tareas al 100%  ·  Fase completada','','✓ Completada']
     ] },
-  'phase-2': { title: 'Fase 2 — Exploración · Entregables clave', tableLabel: 'Actividades y entregables de la fase Exploración · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02', headers: ['Actividad / Entregable','Descripción','Fecha','Estado'], rows: [
-      ['Talleres Fit-to-Standard','Sesiones BA001–BA110 — todos los workstreams · BR/CO/GT/US · ajustes al template global documentados','Oct–Nov 2026','✓ Done'],
-      ['Business Process Documents (BPDs)','Documentación del proceso futuro por workstream: PP, B&amp;A, MM-IM, CO, MM-PUR, SD — aprobados por Ternium','Nov 2026','✓ Done'],
-      ['Backlog WRICEF documentado','108 deltas identificados: 44 Enhancements · 41 Interfaces · 9 Nueva Configuración · 6 Reportes · 5 Migraciones','Nov 2026','✓ Done'],
-      ['Parking Lots gestionados','271 PLs registrados · 231 cerrados (85.2%) · 27 pendientes · 22 PLs esperando respuesta cliente','Nov 2026','✓ Done'],
-      ['Cierre de deltas de Exploración','81 deltas abiertos (Creado) · 19 cerrados (Cerrado) · 22 obligatorios (Prioridad 1) identificados como GoLive blockers','Nov 2026','✓ Done'],
-      ['Aprobación del diseño de solución','Quality Gate 2 — diseño end-to-end aprobado por cliente y SAP para entrada a Realización','20 Nov 2026','✓ Done']
+  'phase-2': { title: 'Fase 2 — Exploración · 11 tareas incompletas', tableLabel: 'Tareas con % Completado &lt; 100% · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp', headers: ['Tarea / Actividad','% Completado','Estado'], rows: [
+      ['Semana 3 de talleres — Cierre, Costeo y Técnico','63%','⚠ Atrasada'],
+      ['BA090 Interfaces (AMI)','40%','⚠ Atrasada'],
+      ['BA100 Migración de Datos (Brasil)','70%','⚠ Atrasada'],
+      ['BA100 Migración de Datos (AMI)','40%','⚠ Atrasada'],
+      ['Finalización del Diseño y Backlog','15%','⚠ Atrasada'],
+      ['Consolidar Documentos de Procesos de Negocio (BPD)','15%','⚠ Atrasada'],
+      ['Análisis de deltas y brechas / cierre de parking lots','15%','⚠ Atrasada'],
+      ['Construcción del backlog (WRICEF y brechas de localización)','40%','⚠ Atrasada'],
+      ['Aprobar Documentos de Procesos de Negocio (desarrollados por SAP y Ternium)','0%','⚠ Atrasada'],
+      ['Confirmar diseño de interfaces y migración de datos (incl. legados NCA/SGL)','0%','⚠ Atrasada'],
+      ['Hito de fin de fase Exploración — aprobación del diseño','0%','⚠ Atrasada']
     ] },
-  'phase-3': { title: 'Fase 3 — Realización · Entregables clave', tableLabel: 'Actividades y entregables de la fase Realización · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02', headers: ['Actividad / Entregable','Descripción','Fecha','Estado'], rows: [
-      ['Configuración del sistema','Parametrización en DEV según BPDs — PP, B&amp;A, MM-IM, CO, MM-PUR, SD para los 4 países','Nov 2026–Ene 2027','⚡ In Progress'],
-      ['Construcción Interfaces (41 items)','41 interfaces en desarrollo: NCA, SGL, Flex, NCA Granel, PCI — según prioridad P1 → P2','Nov 2026–Feb 2027','⚡ In Progress'],
-      ['Construcción Enhancements (44 items)','44 enhancements: B&amp;A/BTP, CO cálculo de costo, PP órdenes producción, SD — diseño y desarrollo','Nov 2026–Feb 2027','⚡ In Progress'],
-      ['Pruebas unitarias por workstream','Validación unitaria de cada objeto WRICEF antes del ciclo integral','Dic 2026','⚡ In Progress'],
-      ['Configuración y pruebas unitarias OK','Milestone — cierre de la configuración base y evidencia de pruebas unitarias completas','23 Dic 2026','⚡ In Progress'],
-      ['Ciclo 1 de Pruebas Integrales','Primer ciclo de integración end-to-end — identificación de defectos y corrección','Ene 2027','⚡ In Progress'],
-      ['Ciclo 2 de Pruebas Integrales','Segundo ciclo con defectos del Ciclo 1 corregidos — validación de flujos críticos de costeo y producción','Feb 2027','⚡ In Progress'],
-      ['User Acceptance Testing (UAT)','Pruebas de aceptación del usuario final — sign-off formal del cliente por workstream y país','Feb–Mar 2027','⚡ In Progress'],
-      ['Preparación de datos de migración','Estrategia, mapping y preparación de datos para cutover — saldos iniciales, materiales, órdenes','Feb 2027','⚡ In Progress'],
-      ['Quality Gate 3 (QG3) — Aprobación UAT','Revisión formal pre-Despliegue: UAT aprobado, defectos críticos cerrados, cutover plan listo','5 Mar 2027','⚡ In Progress']
+  'phase-3': { title: 'Fase 3 — Realización · 30 tareas incompletas', tableLabel: 'Tareas con % Completado &lt; 100% · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp', headers: ['Tarea / Actividad','% Completado','Estado'], rows: [
+      ['Configuración — Costeo / Controlling (FIN_CO_COGM)','0%','Pendiente'],
+      ['Configurar y activar Costos / Valuaciones Paralelas','0%','Pendiente'],
+      ['Configurar Ledger de Materiales / Costeo Real','0%','Pendiente'],
+      ['Configurar valuación FIFO','0%','Pendiente'],
+      ['Configurar Costos Estándar','0%','Pendiente'],
+      ['Configurar parámetros de costo de Órdenes de Producción','0%','Pendiente'],
+      ['Configurar Contabilidad de Centros de Costo','0%','Pendiente'],
+      ['Configuración general de Costos / Finanzas','0%','Pendiente'],
+      ['Configuración — Planificación de la Producción (PP)','0%','Pendiente'],
+      ['Configuración general de PP','0%','Pendiente'],
+      ['Procesos manuales de PP (específicos por país)','0%','Pendiente'],
+      ['Configuración — Gestión de Materiales (MM)','0%','Pendiente'],
+      ['Configuración de estructura de Centros / Organizativa','0%','Pendiente'],
+      ['Configuración del Maestro de Materiales','0%','Pendiente'],
+      ['Configuración de Movimientos de Materiales','0%','Pendiente'],
+      ['Prueba de Integración — Ciclo 1 (sin interfaces)','0%','Pendiente'],
+      ['Preparar casos de prueba y datos de prueba','0%','Pendiente'],
+      ['Cargas iniciales (KP26, MR21, MR22, CKMM)','0%','Pendiente'],
+      ['Ejecutar escenarios transaccionales','0%','Pendiente'],
+      ['Ejecutar escenarios de cierre de período','0%','Pendiente'],
+      ['Prueba de Integración — Ciclo 2 (con interfaces)','0%','Pendiente'],
+      ['Pruebas de integraciones','0%','Pendiente'],
+      ['Carga y migración de datos - ensayo #1','0%','Pendiente'],
+      ['Escenarios de extremo a extremo','0%','Pendiente'],
+      ['Pruebas de Aceptación del Usuario (UAT)','0%','Pendiente'],
+      ['Ejecución UAT — Brasil','0%','Pendiente'],
+      ['Ejecución UAT — Colombia','0%','Pendiente'],
+      ['Ejecución UAT — Guatemala','0%','Pendiente'],
+      ['Ejecución UAT — Estados Unidos','0%','Pendiente'],
+      ['Aprobación de UAT','0%','Pendiente']
     ] },
-  'phase-4': { title: 'Fase 4 — Despliegue · Entregables clave', tableLabel: 'Actividades y entregables de la fase Despliegue · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02', headers: ['Actividad / Entregable','Descripción','Fecha','Estado'], rows: [
-      ['Capacitación de usuarios finales','Entrenamiento presencial y virtual para usuarios clave en BR · CO · GT · US — PP, B&amp;A, MM-IM, CO, MM-PUR, SD','Mar 2027','Planned'],
-      ['Dry Run Cutover #1','Primera simulación completa del plan de corte técnico — validación de tiempos y dependencias','Mar 2027','Planned'],
-      ['Dry Run Cutover #2','Segunda simulación con refinamiento de tiempos — validación final del plan de cutover','Mar 2027','Planned'],
-      ['Go-No-Go — Revisión de preparación','Decisión formal de aprobación Go-Live: semáforos verde en todos los frentes · stakeholders alineados','24 Mar 2027','Planned'],
-      ['Cutover final — corte técnico','Ejecución del corte y migración de saldos iniciales en PRD — ventana de cutover planificada','Abr 2027','Planned'],
-      ['GO-LIVE FIN_CO_COGM','Sistema SAP activo en producción para BR · CO · GT · US — validación de transacciones críticas','2 Abr 2027','Planned'],
-      ['Validación post Go-Live','Verificación de flujos críticos en producción: órdenes de producción, costeo, reportes financieros','Abr 2027','Planned']
+  'phase-4': { title: 'Fase 4 — Despliegue · 14 tareas incompletas', tableLabel: 'Tareas con % Completado &lt; 100% · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp', headers: ['Tarea / Actividad','% Completado','Estado'], rows: [
+      ['Preparación del Cutover','0%','Pendiente'],
+      ['Finalizar plan de cutover','0%','Pendiente'],
+      ['Configuración del sistema productivo y transportes','0%','Pendiente'],
+      ['Simulacro de cutover / ensayo general (dry run #2)','0%','Pendiente'],
+      ['Gestión del Cambio y Capacitación','0%','Pendiente'],
+      ['Capacitación de usuarios finales — Brasil','0%','Pendiente'],
+      ['Capacitación de usuarios finales — AMI (CO/GT/US)','0%','Pendiente'],
+      ['Preparación para el Go-Live','0%','Pendiente'],
+      ['Revisión de preparación Go-Live / Go-No-Go','0%','Pendiente'],
+      ['Ejecución del cutover productivo — Brasil','0%','Pendiente'],
+      ['Ejecución del cutover productivo — Colombia','0%','Pendiente'],
+      ['Ejecución del cutover productivo — Guatemala','0%','Pendiente'],
+      ['Ejecución del cutover productivo — Estados Unidos','0%','Pendiente'],
+      ['GO-LIVE — FIN_CO_COGM activado en 4 países','0%','Pendiente']
     ] },
-  'phase-5': { title: 'Fase 5 — Operación · Entregables clave', tableLabel: 'Actividades y entregables de la fase Operación · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02', headers: ['Actividad / Entregable','Descripción','Fecha','Estado'], rows: [
-      ['Hypercare intensivo','Soporte SAP en sitio e intensivo las primeras semanas — equipo de proyecto disponible en producción','Abr 2027','Planned'],
-      ['Resolución de incidencias','Gestión y resolución de problemas encontrados en producción — defectos críticos en máxima prioridad','Abr–May 2027','Planned'],
-      ['Primer cierre de período contable','Primer cierre mensual en SAP — validación completa del proceso de costeo, finanzas y reportes B&amp;A','May 2027','Planned'],
-      ['Transición a soporte regular (AMS)','Handover formal al equipo de Application Management Services — documentación de operación entregada','May 2027','Planned'],
-      ['Lecciones aprendidas y documentación','Sesión formal de lecciones aprendidas, documentación del sistema actualizada, manual de operación','May 2027','Planned'],
-      ['Cierre formal del proyecto','Aprobación del cliente, acta de cierre del proyecto, transición completa al equipo de soporte','10 May 2027','Planned']
+  'phase-5': { title: 'Fase 5 — Operación · 5 tareas incompletas', tableLabel: 'Tareas con % Completado &lt; 100% · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp', headers: ['Tarea / Actividad','% Completado','Estado'], rows: [
+      ['Hypercare y Estabilización','0%','Pendiente'],
+      ['Soporte Hypercare (todos los países)','0%','Pendiente'],
+      ['Resolución de incidencias y estabilización','0%','Pendiente'],
+      ['Soporte del primer cierre de período','0%','Pendiente'],
+      ['Transición a soporte / cierre del proyecto','0%','Pendiente']
     ] },
   'total-deltas': {
     title: 'Total Deltas / GAPs — 108 Items',
