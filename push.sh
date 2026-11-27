@@ -7,7 +7,7 @@ cd "$SCRIPT_DIR"
 LOG="$SCRIPT_DIR/rebuild.log"
 echo "=== $(date) ===" >> "$LOG"
 
-uv run --with openpyxl python3 -I rebuild.py >> "$LOG" 2>&1
+uv run --with openpyxl --with olefile python3 -I rebuild.py >> "$LOG" 2>&1
 
 if ! git rev-parse --is-inside-work-tree > /dev/null 2>&1; then
   echo "Not a git repo — skipping push" | tee -a "$LOG"

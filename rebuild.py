@@ -156,22 +156,40 @@ def _phase_pct(start, end):
     if _today >= end:   return 100
     return round((_today - start).days / max((end - start).days, 1) * 100)
 
+def _read_mpp_phase_pcts():
+    # Phase summary task indices in the .mpp FixedData (202-byte records, % at offset 140)
+    _phase_task_nums = {1: 1, 2: 10, 3: 39, 4: 67, 5: 80}
+    try:
+        import struct as _s
+        import olefile as _ole
+        _o = _ole.OleFileIO('Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02.mpp')
+        _fd = _o.openstream(['   114', 'TBkndTask', 'FixedData']).read()
+        return {ph: min(_s.unpack_from('<H', _fd, tn * 202 + 140)[0], 100)
+                for ph, tn in _phase_task_nums.items()}
+    except Exception:
+        return {1: 100, 2: 100, 3: 0, 4: 0, 5: 0}
+
+_mpp_pcts = _read_mpp_phase_pcts()
+
 _phase_html_parts = []
 for _name, _s, _e, _desc in _phases:
     _st  = _phase_status(_s, _e)
-    _pct = _phase_pct(_s, _e)
-    _bar_cls = 'fill-green' if _st == 'done' else ('fill-gold' if _st == 'active' else 'fill-grey')
-    _pill    = '✓ Complete' if _st == 'done' else ('⚡ In Progress' if _st == 'active' else 'Upcoming')
-    _pill_cls = 'pill-done' if _st == 'done' else ('pill-active' if _st == 'active' else 'pill-pending')
-    _phase_cls = 'done' if _st == 'done' else ('active' if _st == 'active' else 'pending')
     _num = _phases.index((_name, _s, _e, _desc)) + 1
+    _mpp_pct = _mpp_pcts.get(_num, 0)
+    _delayed  = (_today > _e) and (_mpp_pct < 100)
+    _bar_cls = 'fill-green' if _st == 'done' and not _delayed else ('fill-orange' if _delayed else ('fill-gold' if _st == 'active' else 'fill-grey'))
+    _pill    = '✓ Complete' if _st == 'done' and not _delayed else ('⚠ Atrasada' if _delayed else ('⚡ In Progress' if _st == 'active' else 'Upcoming'))
+    _pill_cls = 'pill-done' if _st == 'done' and not _delayed else ('pill-delayed' if _delayed else ('pill-active' if _st == 'active' else 'pill-pending'))
+    _phase_cls = 'done' if _st == 'done' and not _delayed else ('delayed' if _delayed else ('active' if _st == 'active' else 'pending'))
     _date_str = f'{_s.strftime("%-d %b %Y")} → {_e.strftime("%-d %b %Y")}'
+    _delay_badge = '<div class="delay-badge">⚠ Delay · Plan: ' + _e.strftime("%-d %b %Y") + '</div>' if _delayed else ''
     _phase_html_parts.append(f'''    <div class="phase {_phase_cls}" onclick="openModal(\'phase-{_num}\')" style="cursor:pointer" title="Click for phase {_num} details">
       <div class="phase-num">{_num}</div><div class="phase-name">{_name}</div>
       <div class="phase-desc">{_desc}</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">{_date_str}</div>
       <span class="phase-status-pill {_pill_cls}">{_pill}</span>
-      <div class="phase-progress"><div class="phase-pct">{_pct}%</div><div class="progress-bar-bg"><div class="progress-bar-fill {_bar_cls}" style="width:{_pct}%"></div></div></div>
+      {_delay_badge}
+      <div class="phase-progress"><div class="phase-pct">{_mpp_pct}% <span style="font-size:9px;opacity:0.7">MPP</span></div><div class="progress-bar-bg"><div class="progress-bar-fill {_bar_cls}" style="width:{_mpp_pct}%"></div></div></div>
       <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>''')
 phases_html = '\n'.join(_phase_html_parts)
@@ -647,12 +665,13 @@ for _pnum, _pname, _deliverables in _PHASE_DETAILS:
     for _act, _desc, _dstr in _deliverables:
         _tcls, _tlabel = _phase_status_label(_pnum)
         _drows.append(f"      ['{_act}','{_desc}','{_dstr}','{_tlabel}']")
+    _rows_js = ',\n'.join(_drows)
     _phases_card_parts.append(
         f"  'phase-{_pnum}': {{"
         f" title: 'Fase {_pnum} — {_pname} · Entregables clave',"
         f" tableLabel: 'Actividades y entregables de la fase {_pname} · Fuente: Project_Plan_FIN_CO_COGM_Activate_BR_AMI_ES-VR02',"
         f" headers: ['Actividad / Entregable','Descripción','Fecha','Estado'],"
-        f" rows: [\n{chr(10).join(_drows)}\n    ] }}"
+        f" rows: [\n{_rows_js}\n    ] }}"
     )
 _phases_card_data_js = ',\n'.join(_phases_card_parts)
 
@@ -728,12 +747,16 @@ html = f'''<!DOCTYPE html>
   .phase-desc {{ font-size:11px; color:var(--sap-grey); margin-bottom:12px; line-height:1.4; }}
   .phase-status-pill {{ display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; text-transform:uppercase; }}
   .pill-done {{ background:#E6F4EE; color:var(--sap-green); }} .pill-active {{ background:#FEF3E2; color:var(--sap-orange); }} .pill-pending {{ background:#F5F6F7; color:var(--sap-grey); }}
+  .pill-delayed {{ background:#FFF0E0; color:var(--sap-orange); }}
   .phase.done {{ border-top:4px solid var(--sap-green); }} .phase.active {{ border-top:4px solid var(--sap-gold); }} .phase.pending {{ border-top:4px solid var(--sap-border); }}
+  .phase.delayed {{ border-top:4px solid var(--sap-orange); background:#FFFAF5; }}
   .phase.done .phase-num {{ background:#E6F4EE; color:var(--sap-green); }} .phase.active .phase-num {{ background:#FEF3E2; color:var(--sap-gold); }} .phase.pending .phase-num {{ background:#F5F6F7; color:var(--sap-grey); }}
+  .phase.delayed .phase-num {{ background:#FFF0E0; color:var(--sap-orange); }}
+  .delay-badge {{ font-size:10px; color:var(--sap-orange); font-weight:700; margin-top:6px; }}
   .phase-progress {{ margin-top:12px; }}
   .progress-bar-bg {{ height:6px; background:var(--sap-border); border-radius:3px; overflow:hidden; margin-top:4px; }}
   .progress-bar-fill {{ height:100%; border-radius:3px; transition:width 0.6s ease; }}
-  .fill-green {{ background:var(--sap-green); }} .fill-gold {{ background:var(--sap-gold); }} .fill-grey {{ background:var(--sap-border); }}
+  .fill-green {{ background:var(--sap-green); }} .fill-gold {{ background:var(--sap-gold); }} .fill-grey {{ background:var(--sap-border); }} .fill-orange {{ background:var(--sap-orange); }}
   .phase-pct {{ font-size:11px; color:var(--sap-grey); font-weight:600; }}
   .ws-grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }}
   .ws-card {{ background:var(--white); border-radius:var(--radius); cursor:pointer; transition:transform 0.15s,box-shadow 0.15s; box-shadow:var(--shadow); overflow:hidden; }}

@@ -69,12 +69,16 @@
   .phase-desc { font-size:11px; color:var(--sap-grey); margin-bottom:12px; line-height:1.4; }
   .phase-status-pill { display:inline-block; padding:3px 10px; border-radius:12px; font-size:11px; font-weight:700; text-transform:uppercase; }
   .pill-done { background:#E6F4EE; color:var(--sap-green); } .pill-active { background:#FEF3E2; color:var(--sap-orange); } .pill-pending { background:#F5F6F7; color:var(--sap-grey); }
+  .pill-delayed { background:#FFF0E0; color:var(--sap-orange); }
   .phase.done { border-top:4px solid var(--sap-green); } .phase.active { border-top:4px solid var(--sap-gold); } .phase.pending { border-top:4px solid var(--sap-border); }
+  .phase.delayed { border-top:4px solid var(--sap-orange); background:#FFFAF5; }
   .phase.done .phase-num { background:#E6F4EE; color:var(--sap-green); } .phase.active .phase-num { background:#FEF3E2; color:var(--sap-gold); } .phase.pending .phase-num { background:#F5F6F7; color:var(--sap-grey); }
+  .phase.delayed .phase-num { background:#FFF0E0; color:var(--sap-orange); }
+  .delay-badge { font-size:10px; color:var(--sap-orange); font-weight:700; margin-top:6px; }
   .phase-progress { margin-top:12px; }
   .progress-bar-bg { height:6px; background:var(--sap-border); border-radius:3px; overflow:hidden; margin-top:4px; }
   .progress-bar-fill { height:100%; border-radius:3px; transition:width 0.6s ease; }
-  .fill-green { background:var(--sap-green); } .fill-gold { background:var(--sap-gold); } .fill-grey { background:var(--sap-border); }
+  .fill-green { background:var(--sap-green); } .fill-gold { background:var(--sap-gold); } .fill-grey { background:var(--sap-border); } .fill-orange { background:var(--sap-orange); }
   .phase-pct { font-size:11px; color:var(--sap-grey); font-weight:600; }
   .ws-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; }
   .ws-card { background:var(--white); border-radius:var(--radius); cursor:pointer; transition:transform 0.15s,box-shadow 0.15s; box-shadow:var(--shadow); overflow:hidden; }
@@ -123,7 +127,7 @@
     <span class="sap-logo">SAP</span>
     <span class="header-title">Ternium — FIN_CO_COGM Implementation Status Report</span>
   </div>
-  <span class="report-date">Report Date: November 26, 2026</span>
+  <span class="report-date">Report Date: November 27, 2026</span>
 </header>
 
 <div class="hero">
@@ -200,15 +204,17 @@
       <div class="phase-desc">Gobernanza, kickoff, alcance FIN_CO_COGM, acceso sistemas, logística talleres.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">12 Oct 2026 → 23 Oct 2026</div>
       <span class="phase-status-pill pill-done">✓ Complete</span>
-      <div class="phase-progress"><div class="phase-pct">100%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:100%"></div></div></div>
+      
+      <div class="phase-progress"><div class="phase-pct">100% <span style="font-size:9px;opacity:0.7">MPP</span></div><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:100%"></div></div></div>
       <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>
-    <div class="phase done" onclick="openModal('phase-2')" style="cursor:pointer" title="Click for phase 2 details">
+    <div class="phase delayed" onclick="openModal('phase-2')" style="cursor:pointer" title="Click for phase 2 details">
       <div class="phase-num">2</div><div class="phase-name">Exploración</div>
       <div class="phase-desc">Talleres Fit-to-Standard BA001–BA110 (BR/AMI), BPD, backlog WRICEF, cierre de deltas.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">26 Oct 2026 → 20 Nov 2026</div>
-      <span class="phase-status-pill pill-done">✓ Complete</span>
-      <div class="phase-progress"><div class="phase-pct">100%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-green" style="width:100%"></div></div></div>
+      <span class="phase-status-pill pill-delayed">⚠ Atrasada</span>
+      <div class="delay-badge">⚠ Delay · Plan: 20 Nov 2026</div>
+      <div class="phase-progress"><div class="phase-pct">51% <span style="font-size:9px;opacity:0.7">MPP</span></div><div class="progress-bar-bg"><div class="progress-bar-fill fill-orange" style="width:51%"></div></div></div>
       <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>
     <div class="phase active" onclick="openModal('phase-3')" style="cursor:pointer" title="Click for phase 3 details">
@@ -216,7 +222,8 @@
       <div class="phase-desc">Configuración, construcción WRICEF, pruebas unitarias/integración (Ciclo 1+2), UAT, QG3.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">23 Nov 2026 → 5 Mar 2027</div>
       <span class="phase-status-pill pill-active">⚡ In Progress</span>
-      <div class="phase-progress"><div class="phase-pct">3%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-gold" style="width:3%"></div></div></div>
+      
+      <div class="phase-progress"><div class="phase-pct">0% <span style="font-size:9px;opacity:0.7">MPP</span></div><div class="progress-bar-bg"><div class="progress-bar-fill fill-gold" style="width:0%"></div></div></div>
       <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>
     <div class="phase pending" onclick="openModal('phase-4')" style="cursor:pointer" title="Click for phase 4 details">
@@ -224,7 +231,8 @@
       <div class="phase-desc">Cutover, capacitación usuarios finales, dry run #2, Go-No-Go, Go-Live 4 países.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">8 Mar 2027 → 2 Apr 2027</div>
       <span class="phase-status-pill pill-pending">Upcoming</span>
-      <div class="phase-progress"><div class="phase-pct">0%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-grey" style="width:0%"></div></div></div>
+      
+      <div class="phase-progress"><div class="phase-pct">0% <span style="font-size:9px;opacity:0.7">MPP</span></div><div class="progress-bar-bg"><div class="progress-bar-fill fill-grey" style="width:0%"></div></div></div>
       <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>
     <div class="phase pending" onclick="openModal('phase-5')" style="cursor:pointer" title="Click for phase 5 details">
@@ -232,7 +240,8 @@
       <div class="phase-desc">Hypercare, resolución incidencias, primer cierre de período, cierre del proyecto.</div>
       <div style="font-size:10px;color:var(--sap-grey);margin-bottom:8px;">5 Apr 2027 → 10 May 2027</div>
       <span class="phase-status-pill pill-pending">Upcoming</span>
-      <div class="phase-progress"><div class="phase-pct">0%</div><div class="progress-bar-bg"><div class="progress-bar-fill fill-grey" style="width:0%"></div></div></div>
+      
+      <div class="phase-progress"><div class="phase-pct">0% <span style="font-size:9px;opacity:0.7">MPP</span></div><div class="progress-bar-bg"><div class="progress-bar-fill fill-grey" style="width:0%"></div></div></div>
       <div class="kpi-hint" style="margin-top:10px">▸ Click for details</div>
     </div>
   </div>
@@ -859,7 +868,7 @@
 </main>
 
 <footer>
-  Ternium FIN_CO_COGM Implementation Status Report · Auto-generated from source xlsx · November 26, 2026 · SAP Global Delivery Hub Americas
+  Ternium FIN_CO_COGM Implementation Status Report · Auto-generated from source xlsx · November 27, 2026 · SAP Global Delivery Hub Americas
 </footer>
 
 <!-- MODAL -->
